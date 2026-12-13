@@ -1851,14 +1851,22 @@ function onPlotClick(idx, el){
 function renderSeedPicker(){
   var row = $('seed-row'); if (!row) return;
   var seeds = (S && S.seeds) || {};
+  var unlock = (S && S.config_v2 && S.config_v2.crop_unlock) || {};
+  var lvl = (S && S.user && S.user.level) || 1;
   var html = '';
   Object.keys(CROPS).forEach(function(k){
     var c = CROPS[k];
-    html += '<div class="seed' + (selectedCrop === k ? ' sel' : '') + '" data-crop="' + k + '"><div class="e">' + c.emoji + '</div><b>' + c.name + '</b><span>' + fmtSecs(c.grow) + '<br>Stok: ' + (seeds[k] || 0) + '</span></div>';
+    var need = unlock[k] || 1;
+    var locked = lvl < need;
+    html += '<div class="seed' + (selectedCrop === k ? ' sel' : '') + (locked ? ' locked' : '') + '" data-crop="' + k + '"' + (locked ? ' style="opacity:.55"' : '') + '><div class="e">' + c.emoji + '</div><b>' + c.name + '</b><span>' + fmtSecs(c.grow) + '<br>Stok: ' + (seeds[k] || 0) + (locked ? '<br>🔒 Lv ' + need : '') + '</span></div>';
   });
   row.innerHTML = html;
   row.querySelectorAll('.seed').forEach(function(el){
-    el.addEventListener('click', function(){ selectedCrop = el.getAttribute('data-crop'); renderSeedPicker(); });
+    el.addEventListener('click', function(){
+      var k = el.getAttribute('data-crop');
+      if (lvl < (unlock[k] || 1)) { toast(errText('level_locked'), true); return; }
+      selectedCrop = k; renderSeedPicker();
+    });
   });
 }
 function renderAnimals(){

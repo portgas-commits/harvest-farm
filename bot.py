@@ -770,6 +770,20 @@ def spend_energy(conn: sqlite3.Connection, row: sqlite3.Row) -> tuple[bool, sqli
     return True, row
 
 
+def refund_energy(conn: sqlite3.Connection, uid: int) -> None:
+    """Kembalikan 1 energi bila aksi berenergi gagal validasi.
+
+    Energi dipotong sebelum _energy_action memvalidasi aksi (mis. tanam
+    Melon Emas di bawah Level 20 -> level_locked). Tanpa refund, pemain
+    kehilangan energi untuk aksi yang tidak terjadi. Semua jalur error di
+    _energy_action kembali sebelum mutasi apa pun, jadi refund aman.
+    """
+    conn.execute(
+        "UPDATE users SET energy = MIN(?, energy + 1) WHERE user_id = ?",
+        (ENERGY_MAX, uid))
+    conn.commit()
+
+
 # ---------------------------------------------------------------------------
 # v3: referral & bahasa
 # ---------------------------------------------------------------------------
@@ -2091,7 +2105,12 @@ def do_action(conn: sqlite3.Connection, user: dict, body: dict) -> dict:
         ok, row = spend_energy(conn, row)
         if not ok:
             return {"error": "no_energy"}
-        return _energy_action(conn, user, row, action, body)
+        result = _energy_action(conn, user, row, action, body)
+        if "error" in result:
+            # Aksi gagal validasi (level_locked, no_seed, not_ready, dst):
+            # energi yang sudah terpotong dikembalikan.
+            refund_energy(conn, uid)
+        return result
 
     return {"error": "unknown_action"}
 
