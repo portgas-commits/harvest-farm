@@ -198,6 +198,14 @@ nav button.active .ic{background:linear-gradient(180deg,#d3f9d8,#b2f2bb);transfo
 #farm3d-wrap[hidden]{display:none}
 #farm3d-bar[hidden]{display:none}
 @media (max-width:480px){#farm3d-wrap{height:300px}}
+/* ============ v3.6.2: header bisa dilipat ============ */
+header{transition:padding .3s ease}
+#header-body{transition:max-height .32s ease,opacity .25s ease;max-height:480px;opacity:1;overflow:hidden}
+header.collapsed{padding:8px 14px}
+header.collapsed #header-body{max-height:0;opacity:0}
+#hud-compact{display:flex;align-items:center;gap:16px;font-weight:800;font-size:14px;position:relative;z-index:1}
+#hud-compact[hidden]{display:none}
+#hud-compact .btn{margin-left:auto;min-height:34px;padding:6px 12px}
 /* ============ v3.6: Betah Main ============ */
 #hud-next-unlock{display:block;font-size:11px;opacity:.92;margin-top:3px;font-weight:700}
 .quest-row{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #eef6e9}
@@ -315,7 +323,8 @@ nav button.active .ic{background:linear-gradient(180deg,#d3f9d8,#b2f2bb);transfo
   </div>
 </div>
 
-<header>
+<header id="app-header">
+  <div id="header-body">
   <div class="row between">
     <h1>🌾 Harvest Farm — Kebun Kripto</h1>
     <div class="row">
@@ -328,6 +337,7 @@ nav button.active .ic{background:linear-gradient(180deg,#d3f9d8,#b2f2bb);transfo
       </select>
       <button class="btn guide" id="btn-guide" title="See game guide" data-i18n="btn_guide">❓ Panduan</button>
       <button class="btn guide" id="btn-sound" title="Sound on/off">🔊</button>
+      <button class="btn guide" id="btn-header-collapse" title="Collapse header">▲</button>
     </div>
   </div>
   <p data-i18n="tagline">Tanam • Panen • Jual • Tukar jadi DOGE 🐶</p>
@@ -341,6 +351,8 @@ nav button.active .ic{background:linear-gradient(180deg,#d3f9d8,#b2f2bb);transfo
     <div class="chip"><b id="hud-skill">⭐ — skill points</b><span data-i18n="hud_skill_note">Skill Tree (tab Misi)</span></div>
     <div class="chip"><b id="hud-tourney">🏆 — points</b><span data-i18n="hud_tourney">Turnamen Mingguan</span></div>
   </div>
+  </div>
+  <div id="hud-compact" hidden><span id="hc-coins">🪙 —</span><span id="hc-level">⭐ —</span><span id="hc-energy">⚡ —</span><button class="btn guide" id="btn-header-expand" title="Expand header">▼</button></div>
 </header>
 
 <div class="wrap">
@@ -1730,6 +1742,9 @@ function renderHUD(){
   }
   $('hud-skill').textContent = t('skill_points_hud', {n: (u.skill_points || 0)});
   $('hud-tourney').textContent = t('tourney_points', {n: fmt(u.season_points || 0)});
+  var hc = $('hc-coins'); if (hc) hc.textContent = '🪙 ' + fmt(u.coins);
+  var hl = $('hc-level'); if (hl) hl.textContent = '⭐ ' + t('level_label', {n: (u.level || 1)});
+  var he = $('hc-energy'); if (he) he.textContent = '⚡ ' + (u.energy != null ? u.energy : '—') + '/' + (u.energy_max || 50);
   var nu = $('hud-next-unlock');
   if (nu) {
     var best = null;
@@ -2387,6 +2402,23 @@ function paintSoundBtn(){ var b = $('btn-sound'); if (b) b.textContent = soundOn
 var _sb = $('btn-sound');
 if (_sb) _sb.addEventListener('click', function(){ soundOn = !soundOn; try { localStorage.setItem('hf_sound', soundOn ? '1' : '0'); } catch(e){} paintSoundBtn(); if (soundOn) sfx('click'); });
 paintSoundBtn();
+var headerCollapsed = false;
+try { headerCollapsed = localStorage.getItem('hf_header_collapsed') === '1'; } catch(e){}
+function paintHeader(){
+  var h = $('app-header'); if (!h) return;
+  h.classList.toggle('collapsed', headerCollapsed);
+  var c = $('hud-compact'); if (c) c.hidden = !headerCollapsed;
+}
+function setHeaderCollapsed(v){
+  headerCollapsed = v;
+  try { localStorage.setItem('hf_header_collapsed', v ? '1' : '0'); } catch(e){}
+  paintHeader(); sfx('click');
+}
+var _hc1 = $('btn-header-collapse');
+if (_hc1) _hc1.addEventListener('click', function(){ setHeaderCollapsed(true); });
+var _hc2 = $('btn-header-expand');
+if (_hc2) _hc2.addEventListener('click', function(){ setHeaderCollapsed(false); });
+paintHeader();
 var _lu = $('btn-levelup-ok');
 if (_lu) _lu.addEventListener('click', function(){ $('levelup-overlay').hidden = true; sfx('click'); });
 $('btn-fish').addEventListener('click', function(){ doAction('fish', {}, t('toast_fish'), this); });
