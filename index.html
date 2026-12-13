@@ -68,11 +68,11 @@ input,select{width:100%;padding:11px 12px;border:1.5px solid #c8e6c9;border-radi
 input:focus,select:focus{outline:2px solid rgba(105,219,124,.5);border-color:var(--leaf2)}
 label{font-size:12px;font-weight:700;color:var(--muted)}
 /* Grid kebun */
-.grid{display:grid;gap:9px;margin-top:9px}
+.grid{display:grid;gap:8px;margin-top:9px}
 .grid.g3{grid-template-columns:repeat(3,1fr)}
 .grid.g4{grid-template-columns:repeat(4,1fr)}
 .grid.g5{grid-template-columns:repeat(5,1fr)}
-.plot{aspect-ratio:1/1.15;border-radius:17px;border:2px solid #a1887f;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:5px;text-align:center;position:relative;overflow:hidden;
+.plot{aspect-ratio:1/0.92;border-radius:17px;border:2px solid #a1887f;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:5px;text-align:center;position:relative;overflow:hidden;
   background:
     repeating-linear-gradient(0deg,rgba(62,39,35,.16) 0 7px,rgba(255,255,255,.05) 7px 9px,transparent 9px 17px),
     linear-gradient(180deg,#9c7a5f,#7a5a44);
@@ -382,10 +382,10 @@ header.collapsed #header-body{max-height:0;opacity:0}
       <div id="farm3d-wrap" hidden><div id="farm3d"></div></div>
       <div id="grid" class="grid g3"><div class="loader"><span class="spin">🌱</span><br><span data-i18n="loading_garden">Memuat kebun…</span></div></div>
       <div class="row" style="margin-top:12px">
-        <button class="btn gold" id="btn-upgrade" style="flex:1" data-i18n="btn_upgrade">⬆️ Upgrade Grid</button>
+        <button class="btn gold" id="btn-add-plots" style="flex:1" data-i18n="btn_add_plots">🌱 Tambah Petak (⭐)</button>
         <button class="btn blue" id="btn-ad-energy" style="flex:1" data-i18n="btn_ad_energy">📺 Iklan: +20 ⚡</button>
       </div>
-      <p class="muted" id="upgrade-info" style="margin:8px 0 0"></p>
+      <p class="muted" id="plots-info" style="margin:8px 0 0"></p>
     </div>
 
     <div class="card" id="seed-picker-card" style="display:none">
@@ -699,7 +699,7 @@ btn_start:'🌾 Mulai Bertani',btn_skip:'Lewati ➜',
 garden_t:'🌱 Kebunku',
 garden_hint:'Ketuk petak kosong untuk menanam, tanaman tumbuh untuk menyiram / memupuk, tanaman siap untuk memanen. Hama muncul? Ketuk cepat untuk mengusir!',
 farm3d_hint:'Seret untuk memutar • Cubit/scroll untuk zoom • Ketuk petak untuk menanam/panen',farm3d_night:'🌙 Malam',farm3d_day:'☀️ Siang',
-btn_upgrade:'⬆️ Upgrade Grid',btn_ad_energy:'📺 Iklan: +20 ⚡',
+btn_add_plots:'🌱 Tambah Petak (⭐)',plots_info:'Petak tanam: {n}/{max}. 10 petak pertama gratis — petak tambahan dibeli dengan Stars di Toko Stars (tab Dompet).',plots_yours:'Petakmu sekarang: {n}/{max}',plots_full_note:'Paket ini melewati batas 100 petak.',btn_upgrade:'⬆️ Upgrade Grid',btn_ad_energy:'📺 Iklan: +20 ⚡',
 upgrade_info:'Grid saat ini {size}×{size} ({total} petak). Upgrade menambah petak tanam.',
 ad_t:'📺 Iklan Berhadiah (AdGram)',ad_desc:'Tonton iklan, dapat hadiah. Hadiah hanya masuk kalau iklan selesai ditonton.',
 ad_today:'Iklan hari ini: {n} hadiah diklaim',seed_pick_t:'🌱 Pilih Benih — Petak {n}',
@@ -842,7 +842,7 @@ btn_start:'🌾 Start Farming',btn_skip:'Skip ➜',
 garden_t:'🌱 My Farm',
 garden_hint:'Tap an empty plot to plant, a growing crop to water / fertilize, a ready crop to harvest. Pests? Tap fast to chase them away!',
 farm3d_hint:'Drag to rotate • Pinch/scroll to zoom • Tap a plot to plant/harvest',farm3d_night:'🌙 Night',farm3d_day:'☀️ Day',
-btn_upgrade:'⬆️ Upgrade Grid',btn_ad_energy:'📺 Ad: +20 ⚡',
+btn_add_plots:'🌱 Add Plots (⭐)',plots_info:'Plots: {n}/{max}. Your first 10 plots are free — extra plots are bought with Stars in the Stars Shop (Wallet tab).',plots_yours:'Your plots now: {n}/{max}',plots_full_note:'This pack would exceed the 100-plot limit.',btn_upgrade:'⬆️ Upgrade Grid',btn_ad_energy:'📺 Ad: +20 ⚡',
 upgrade_info:'Current grid {size}×{size} ({total} plots). Upgrading adds more plots.',
 ad_t:'📺 Rewarded Ads (AdGram)',ad_desc:'Watch ads, earn rewards. Rewards only count if you finish the ad.',
 ad_today:'Ads today: {n} rewards claimed',seed_pick_t:'🌱 Pick a Seed — Plot {n}',
@@ -985,7 +985,7 @@ btn_start:'🌾 Начать фермерство',btn_skip:'Пропустит�
 garden_t:'🌱 Моя ферма',
 garden_hint:'Нажми на пустую грядку, чтобы посадить, на растущее растение — полить или удобрить, на созревшее — собрать. Вредители? Быстро прогоняй их!',
 farm3d_hint:'Тяни, чтобы вращать • Щипок/колесо — масштаб • Нажми на грядку, чтобы посадить или собрать урожай',farm3d_night:'🌙 Ночь',farm3d_day:'☀️ День',
-btn_upgrade:'⬆️ Улучшить поле',btn_ad_energy:'📺 Реклама: +20 ⚡',
+btn_add_plots:'🌱 Добавить грядки (⭐)',plots_info:'Грядок: {n}/{max}. Первые 10 грядок бесплатны — дополнительные покупаются за Stars в магазине Stars (вкладка Кошелёк).',plots_yours:'Твоих грядок: {n}/{max}',plots_full_note:'Этот набор превысит лимит в 100 грядок.',btn_upgrade:'⬆️ Улучшить поле',btn_ad_energy:'📺 Реклама: +20 ⚡',
 upgrade_info:'Сейчас поле {size}×{size} ({total} грядок). Улучшение добавляет грядки.',
 ad_t:'📺 Реклама с наградой (AdGram)',ad_desc:'Смотри рекламу и получай награды. Награда засчитывается, только если досмотреть рекламу до конца.',
 ad_today:'Реклама сегодня: получено наград — {n}',seed_pick_t:'🌱 Выбери семя — Грядка {n}',
@@ -1126,7 +1126,7 @@ btn_start:'🌾 Empezar a cultivar',btn_skip:'Saltar ➜',
 garden_t:'🌱 Mi Granja',
 garden_hint:'Toca una parcela vacía para plantar, un cultivo en crecimiento para regar / abonar, uno listo para cosechar. ¿Plagas? ¡Tócalas rápido para ahuyentarlas!',
 farm3d_hint:'Arrastra para girar • Pellizca o usa la rueda para zoom • Toca una parcela para plantar/cosechar',farm3d_night:'🌙 Noche',farm3d_day:'☀️ Día',
-btn_upgrade:'⬆️ Ampliar Terreno',btn_ad_energy:'📺 Anuncio: +20 ⚡',
+btn_add_plots:'🌱 Añadir parcelas (⭐)',plots_info:'Parcelas: {n}/{max}. Tus primeras 10 parcelas son gratis — las extra se compran con Stars en la Tienda Stars (pestaña Billetera).',plots_yours:'Tus parcelas ahora: {n}/{max}',plots_full_note:'Este paquete superaría el límite de 100 parcelas.',btn_upgrade:'⬆️ Ampliar Terreno',btn_ad_energy:'📺 Anuncio: +20 ⚡',
 upgrade_info:'Terreno actual {size}×{size} ({total} parcelas). Ampliar añade más parcelas.',
 ad_t:'📺 Anuncios con Recompensa (AdGram)',ad_desc:'Mira anuncios y gana recompensas. Solo cuentan si ves el anuncio completo.',
 ad_today:'Anuncios hoy: {n} recompensas reclamadas',seed_pick_t:'🌱 Elige una Semilla — Parcela {n}',
@@ -1267,7 +1267,7 @@ btn_start:'🌾 Começar a cultivar',btn_skip:'Pular ➜',
 garden_t:'🌱 Minha Fazenda',
 garden_hint:'Toque em um canteiro vazio para plantar, numa planta em crescimento para regar / adubar, numa planta pronta para colher. Pragas? Toque rápido para afastá-las!',
 farm3d_hint:'Arraste para girar • Pinça ou role para zoom • Toque num canteiro para plantar/colher',farm3d_night:'🌙 Noite',farm3d_day:'☀️ Dia',
-btn_upgrade:'⬆️ Ampliar Terreno',btn_ad_energy:'📺 Anúncio: +20 ⚡',
+btn_add_plots:'🌱 Adicionar canteiros (⭐)',plots_info:'Canteiros: {n}/{max}. Seus primeiros 10 canteiros são grátis — os extras são comprados com Stars na Loja Stars (aba Carteira).',plots_yours:'Seus canteiros agora: {n}/{max}',plots_full_note:'Este pacote passaria do limite de 100 canteiros.',btn_upgrade:'⬆️ Ampliar Terreno',btn_ad_energy:'📺 Anúncio: +20 ⚡',
 upgrade_info:'Terreno atual {size}×{size} ({total} canteiros). Ampliar adiciona mais canteiros.',
 ad_t:'📺 Anúncios com Recompensa (AdGram)',ad_desc:'Assista anúncios e ganhe recompensas. Só conta se assistir ao anúncio até o fim.',
 ad_today:'Anúncios hoje: {n} recompensas resgatadas',seed_pick_t:'🌱 Escolha uma Semente — Canteiro {n}',
@@ -1441,11 +1441,11 @@ var ACH_T = {
 };
 /* Pesan error per bahasa (kode error dari server) */
 var ERRORS = {
-id:{not_enough_coins:'Koin tidak cukup.',not_enough_energy:'Energi habis. Tunggu regen atau tonton iklan +20 Energi.',plot_not_empty:'Petak sudah terisi.',plot_empty:'Petak masih kosong.',no_seed:'Benih habis. Beli dulu di Toko Benih.',not_ready:'Belum siap dipanen.',no_fertilizer:'Pupuk habis.',no_feed:'Pakan habis. Beli pakan dulu.',not_enough_item:'Jumlah item di inventaris tidak cukup.',level_too_low:'Level belum cukup (min. Level 5).',min_withdraw:'Minimal withdraw 200.000 Koin.',cooldown:'Masih cooldown. Tunggu sebentar lagi.',already_claimed:'Sudah diklaim hari ini.',mission_not_done:'Misi belum selesai.',invalid_destination:'Isi email / username FaucetPay yang benar.',ad_limit:'Batas hadiah iklan hari ini sudah habis.',invalid_action:'Aksi tidak dikenal.',unauthorized:'Sesi tidak valid. Buka lagi dari Telegram.',level_locked:'Level belum cukup untuk ini. Naik level dulu ya!',not_for_sale:'Item ini tidak dijual — dapat dari mutasi panen.',no_skill_points:'Tidak ada poin skill. Naik level dulu untuk dapat poin skill.',insufficient_gems:'Permata Panen tidak cukup.',daily_limit:'Batas harian sudah habis. Coba lagi besok.',already_in_guild:'Kamu sudah ada di guild.',guild_full:'Guild sudah penuh (20 anggota).',not_in_guild:'Kamu belum gabung guild.',goal_not_reached:'Tujuan guild minggu ini belum tercapai.',not_enough_points:'Poin musim belum cukup (min 50).',not_owned:'Kamu belum punya bangunan ini.',already_owned:'Bangunan ini sudah kamu miliki.',no_capacity:'Kapasitas produksi penuh — ambil hasil dulu atau upgrade bangunan.',max_level:'Sudah level maksimal.',name_taken:'Nama guild sudah dipakai.',insufficient_coins:'Koin tidak cukup.',insufficient_item:'Jumlah item di inventaris tidak cukup.',invalid_values:'Nilai tidak valid.',invalid_plot:'Petak tidak valid.',already_watered:'Tanaman sudah disiram.',already_fertilized:'Tanaman sudah dipupuk.',no_energy:'Energi habis.',plot_occupied:'Petak sudah terisi.',no_pest:'Tidak ada hama di petak ini.',animal_hungry:'Hewan lapar — beri pakan dulu.',not_found:'Tidak ditemukan.',own_listing:'Tidak bisa membeli jualan sendiri.',listing_not_found:'Listing tidak ditemukan.',max_grid:'Grid sudah maksimal.',mission_not_ready:'Misi belum siap diklaim.',quest_not_ready:'Misi Pemula belum siap diklaim.',not_done:'Syarat belum terpenuhi.',need_level:'Level belum cukup (min. Level 5).',amount_out_of_range:'Jumlah withdraw tidak valid.',already_pending:'Masih ada withdraw yang menunggu.',account_flagged:'Akun ditandai — hubungi admin.',rate_limited:'Terlalu cepat. Tunggu sebentar.',need_join_channel:'Gabung channel dulu untuk main. Ketuk tombol Gabung Channel.',ad_cooldown:'Iklan masih cooldown. Tunggu sebentar.',ad_daily_limit:'Batas hadiah iklan hari ini sudah habis.',unknown_action:'Aksi tidak dikenal.',server_error:'Server error. Coba lagi.',invalid_init_data:'Sesi tidak valid. Buka lagi dari Telegram.',values_too_large:'Nilai terlalu besar.',invalid_code:'Kode tidak ditemukan. Cek lagi kodenya ya.',code_expired:'Kode sudah kedaluwarsa.',code_fully_claimed:'Kode sudah habis diklaim semua pemain.'},
-en:{not_enough_coins:'Not enough Coins.',not_enough_energy:'Out of Energy. Wait for regen or watch an ad for +20 Energy.',plot_not_empty:'Plot already occupied.',plot_empty:'Plot is still empty.',no_seed:'Out of seeds. Buy some at the Seed Shop first.',not_ready:'Not ready to harvest yet.',no_fertilizer:'Out of fertilizer.',no_feed:'Out of feed. Buy feed first.',not_enough_item:'Not enough items in inventory.',level_too_low:'Level too low (min. Level 5).',min_withdraw:'Minimum withdrawal is 200,000 Coins.',cooldown:'Still on cooldown. Wait a little.',already_claimed:'Already claimed today.',mission_not_done:'Quest not finished yet.',invalid_destination:'Enter a valid FaucetPay email / username.',ad_limit:'Today\'s ad reward limit is reached.',invalid_action:'Unknown action.',unauthorized:'Invalid session. Reopen from Telegram.',level_locked:'Level too low for this. Level up first!',not_for_sale:'This item is not sold — it comes from harvest mutations.',no_skill_points:'No skill points. Level up to earn skill points.',insufficient_gems:'Not enough Harvest Gems.',daily_limit:'Daily limit reached. Try again tomorrow.',already_in_guild:'You are already in a guild.',guild_full:'Guild is full (20 members).',not_in_guild:'You have not joined a guild.',goal_not_reached:'This week\'s guild goal is not reached yet.',not_enough_points:'Not enough season points (min 50).',not_owned:'You do not own this building.',already_owned:'You already own this building.',no_capacity:'Production capacity full — collect results first or upgrade the building.',max_level:'Already at max level.',name_taken:'Guild name is taken.',insufficient_coins:'Not enough Coins.',insufficient_item:'Not enough items in inventory.',invalid_values:'Invalid values.',invalid_plot:'Invalid plot.',already_watered:'Already watered.',already_fertilized:'Already fertilized.',no_energy:'Out of Energy.',plot_occupied:'Plot already occupied.',no_pest:'No pest on this plot.',animal_hungry:'Animal is hungry — feed it first.',not_found:'Not found.',own_listing:'You cannot buy your own listing.',listing_not_found:'Listing not found.',max_grid:'Grid is already at max size.',mission_not_ready:'Quest is not ready to claim.',quest_not_ready:'Beginner Quest is not ready to claim.',not_done:'Requirements not met yet.',need_level:'Level too low (min. Level 5).',amount_out_of_range:'Invalid withdrawal amount.',already_pending:'A withdrawal is still pending.',account_flagged:'Account flagged — contact the admin.',rate_limited:'Too fast. Wait a moment.',need_join_channel:'Join the channel first to play. Tap the Join Channel button.',ad_cooldown:'Ad still on cooldown. Wait a moment.',ad_daily_limit:'Today\'s ad reward limit is reached.',unknown_action:'Unknown action.',server_error:'Server error. Try again.',invalid_init_data:'Invalid session. Reopen from Telegram.',values_too_large:'Value too large.',invalid_code:'Code not found. Please check the code again.',code_expired:'This code has expired.',code_fully_claimed:'This code has been fully claimed by other players.'},
-ru:{not_enough_coins:'Не хватает монет.',not_enough_energy:'Энергия кончилась. Подожди или посмотри рекламу (+20 энергии).',plot_not_empty:'Грядка уже занята.',plot_empty:'Грядка пока пуста.',no_seed:'Семена кончились. Купи в магазине семян.',not_ready:'Ещё не готово к сбору.',no_fertilizer:'Удобрение кончилось.',no_feed:'Корм кончился. Сначала купи корм.',not_enough_item:'В инвентаре не хватает предметов.',level_too_low:'Низкий уровень (мин. 5-й уровень).',min_withdraw:'Минимальный вывод — 200 000 монет.',cooldown:'Ещё перезарядка. Подожди немного.',already_claimed:'Сегодня уже забрано.',mission_not_done:'Задание ещё не выполнено.',invalid_destination:'Укажи правильный email / имя FaucetPay.',ad_limit:'Дневной лимит наград за рекламу исчерпан.',invalid_action:'Неизвестное действие.',unauthorized:'Неверная сессия. Открой игру заново из Telegram.',level_locked:'Низкий уровень для этого. Сначала повысь уровень!',not_for_sale:'Этот предмет не продаётся — только мутации при сборе урожая.',no_skill_points:'Нет очков навыков. Повышай уровень, чтобы их получать.',insufficient_gems:'Не хватает кристаллов.',daily_limit:'Дневной лимит исчерпан. Попробуй завтра.',already_in_guild:'Ты уже состоишь в гильдии.',guild_full:'Гильдия полна (20 участников).',not_in_guild:'Ты не состоишь в гильдии.',goal_not_reached:'Цель гильдии на этой неделе не достигнута.',not_enough_points:'Не хватает очков сезона (мин. 50).',not_owned:'У тебя нет этого здания.',already_owned:'Это здание у тебя уже есть.',no_capacity:'Производство переполнено — забери результат или улучши здание.',max_level:'Уже максимальный уровень.',name_taken:'Название гильдии занято.',insufficient_coins:'Не хватает монет.',insufficient_item:'В инвентаре не хватает предметов.',invalid_values:'Неверные значения.',invalid_plot:'Неверная грядка.',already_watered:'Уже полито.',already_fertilized:'Уже удобрено.',no_energy:'Энергия кончилась.',plot_occupied:'Грядка уже занята.',no_pest:'На этой грядке нет вредителей.',animal_hungry:'Животное голодно — сначала покорми.',not_found:'Не найдено.',own_listing:'Нельзя купить свой же лот.',listing_not_found:'Лот не найден.',max_grid:'Поле уже максимального размера.',mission_not_ready:'Задание ещё нельзя забрать.',quest_not_ready:'Задание новичка ещё нельзя забрать.',not_done:'Условия пока не выполнены.',need_level:'Низкий уровень (мин. 5-й уровень).',amount_out_of_range:'Неверная сумма вывода.',already_pending:'Вывод ещё ожидает решения.',account_flagged:'Аккаунт помечен — обратись к админу.',rate_limited:'Слишком быстро. Подожди немного.',ad_cooldown:'Реклама ещё на перезарядке. Подожди.',ad_daily_limit:'Дневной лимит наград за рекламу исчерпан.',unknown_action:'Неизвестное действие.',server_error:'Ошибка сервера. Попробуй ещё раз.',invalid_init_data:'Неверная сессия. Открой игру заново из Telegram.',values_too_large:'Слишком большое значение.'},
-es:{not_enough_coins:'No tienes suficientes monedas.',not_enough_energy:'Sin Energía. Espera o mira un anuncio para +20 de Energía.',plot_not_empty:'La parcela ya está ocupada.',plot_empty:'La parcela aún está vacía.',no_seed:'Sin semillas. Compra en la Tienda de Semillas.',not_ready:'Aún no está listo para cosechar.',no_fertilizer:'Sin abono.',no_feed:'Sin comida. Compra comida primero.',not_enough_item:'No tienes suficientes productos en el inventario.',level_too_low:'Nivel insuficiente (mín. Nivel 5).',min_withdraw:'El retiro mínimo es de 200.000 monedas.',cooldown:'Aún en enfriamiento. Espera un poco.',already_claimed:'Ya reclamado hoy.',mission_not_done:'Misión sin terminar.',invalid_destination:'Escribe un email / usuario de FaucetPay válido.',ad_limit:'Límite diario de recompensas de anuncios alcanzado.',invalid_action:'Acción desconocida.',unauthorized:'Sesión no válida. Abre de nuevo desde Telegram.',level_locked:'Nivel insuficiente. ¡Sube de nivel primero!',not_for_sale:'Este producto no se vende — se obtiene por mutación al cosechar.',no_skill_points:'Sin puntos de habilidad. Sube de nivel para ganarlos.',insufficient_gems:'No tienes suficientes Gemas.',daily_limit:'Límite diario alcanzado. Intenta mañana.',already_in_guild:'Ya estás en un gremio.',guild_full:'El gremio está lleno (20 miembros).',not_in_guild:'No estás en un gremio.',goal_not_reached:'La meta semanal del gremio aún no se alcanza.',not_enough_points:'Puntos de temporada insuficientes (mín. 50).',not_owned:'No tienes este edificio.',already_owned:'Ya tienes este edificio.',no_capacity:'Capacidad de producción llena — recoge resultados o mejora el edificio.',max_level:'Ya estás en el nivel máximo.',name_taken:'El nombre del gremio ya está en uso.',insufficient_coins:'No tienes suficientes monedas.',insufficient_item:'No tienes suficientes productos en el inventario.',invalid_values:'Valores no válidos.',invalid_plot:'Parcela no válida.',already_watered:'Ya está regado.',already_fertilized:'Ya está abonado.',no_energy:'Sin Energía.',plot_occupied:'La parcela ya está ocupada.',no_pest:'No hay plagas en esta parcela.',animal_hungry:'El animal tiene hambre — aliméntalo primero.',not_found:'No encontrado.',own_listing:'No puedes comprar tu propia oferta.',listing_not_found:'Oferta no encontrada.',max_grid:'El terreno ya está al máximo.',mission_not_ready:'La misión aún no está lista para reclamar.',quest_not_ready:'La misión de principiante aún no está lista.',not_done:'Requisitos sin cumplir.',need_level:'Nivel insuficiente (mín. Nivel 5).',amount_out_of_range:'Cantidad de retiro no válida.',already_pending:'Aún hay un retiro pendiente.',account_flagged:'Cuenta marcada — contacta al admin.',rate_limited:'Demasiado rápido. Espera un momento.',ad_cooldown:'El anuncio aún está en enfriamiento. Espera.',ad_daily_limit:'Límite diario de recompensas de anuncios alcanzado.',unknown_action:'Acción desconocida.',server_error:'Error del servidor. Intenta de nuevo.',invalid_init_data:'Sesión no válida. Abre de nuevo desde Telegram.',values_too_large:'Valor demasiado grande.'},
-pt:{not_enough_coins:'Moedas insuficientes.',not_enough_energy:'Sem Energia. Espere ou assista a um anúncio para +20 de Energia.',plot_not_empty:'O canteiro já está ocupado.',plot_empty:'O canteiro ainda está vazio.',no_seed:'Sem sementes. Compre na Loja de Sementes.',not_ready:'Ainda não está pronto para colher.',no_fertilizer:'Sem adubo.',no_feed:'Sem ração. Compre ração primeiro.',not_enough_item:'Itens insuficientes no inventário.',level_too_low:'Nível insuficiente (mín. Nível 5).',min_withdraw:'O saque mínimo é de 200.000 moedas.',cooldown:'Ainda em espera. Aguarde um pouco.',already_claimed:'Já resgatado hoje.',mission_not_done:'Missão ainda não concluída.',invalid_destination:'Informe um email / usuário FaucetPay válido.',ad_limit:'Limite diário de recompensas de anúncios atingido.',invalid_action:'Ação desconhecida.',unauthorized:'Sessão inválida. Reabra pelo Telegram.',level_locked:'Nível insuficiente. Suba de nível primeiro!',not_for_sale:'Este item não é vendido — vem de mutação na colheita.',no_skill_points:'Sem pontos de habilidade. Suba de nível para ganhar.',insufficient_gems:'Gemas insuficientes.',daily_limit:'Limite diário atingido. Tente amanhã.',already_in_guild:'Você já está em uma guilda.',guild_full:'A guilda está cheia (20 membros).',not_in_guild:'Você não está em uma guilda.',goal_not_reached:'A meta semanal da guilda ainda não foi atingida.',not_enough_points:'Pontos de temporada insuficientes (mín. 50).',not_owned:'Você não tem este edifício.',already_owned:'Você já tem este edifício.',no_capacity:'Capacidade de produção cheia — colete os resultados ou melhore o edifício.',max_level:'Já está no nível máximo.',name_taken:'O nome da guilda já está em uso.',insufficient_coins:'Moedas insuficientes.',insufficient_item:'Itens insuficientes no inventário.',invalid_values:'Valores inválidos.',invalid_plot:'Canteiro inválido.',already_watered:'Já está regado.',already_fertilized:'Já está adubado.',no_energy:'Sem Energia.',plot_occupied:'O canteiro já está ocupado.',no_pest:'Não há pragas neste canteiro.',animal_hungry:'O animal está com fome — alimente primeiro.',not_found:'Não encontrado.',own_listing:'Você não pode comprar seu próprio anúncio.',listing_not_found:'Anúncio não encontrado.',max_grid:'O terreno já está no máximo.',mission_not_ready:'A missão ainda não está pronta para resgatar.',quest_not_ready:'A missão de iniciante ainda não está pronta.',not_done:'Requisitos ainda não cumpridos.',need_level:'Nível insuficiente (mín. Nível 5).',amount_out_of_range:'Valor de saque inválido.',already_pending:'Ainda há um saque pendente.',account_flagged:'Conta sinalizada — fale com o admin.',rate_limited:'Rápido demais. Aguarde um momento.',ad_cooldown:'O anúncio ainda está em espera. Aguarde.',ad_daily_limit:'Limite diário de recompensas de anúncios atingido.',unknown_action:'Ação desconhecida.',server_error:'Erro do servidor. Tente novamente.',invalid_init_data:'Sessão inválida. Reabra pelo Telegram.',values_too_large:'Valor muito grande.'}
+id:{not_enough_coins:'Koin tidak cukup.',not_enough_energy:'Energi habis. Tunggu regen atau tonton iklan +20 Energi.',plot_not_empty:'Petak sudah terisi.',plot_empty:'Petak masih kosong.',no_seed:'Benih habis. Beli dulu di Toko Benih.',not_ready:'Belum siap dipanen.',no_fertilizer:'Pupuk habis.',no_feed:'Pakan habis. Beli pakan dulu.',not_enough_item:'Jumlah item di inventaris tidak cukup.',level_too_low:'Level belum cukup (min. Level 5).',min_withdraw:'Minimal withdraw 200.000 Koin.',cooldown:'Masih cooldown. Tunggu sebentar lagi.',already_claimed:'Sudah diklaim hari ini.',mission_not_done:'Misi belum selesai.',invalid_destination:'Isi email / username FaucetPay yang benar.',ad_limit:'Batas hadiah iklan hari ini sudah habis.',invalid_action:'Aksi tidak dikenal.',unauthorized:'Sesi tidak valid. Buka lagi dari Telegram.',level_locked:'Level belum cukup untuk ini. Naik level dulu ya!',not_for_sale:'Item ini tidak dijual — dapat dari mutasi panen.',no_skill_points:'Tidak ada poin skill. Naik level dulu untuk dapat poin skill.',insufficient_gems:'Permata Panen tidak cukup.',daily_limit:'Batas harian sudah habis. Coba lagi besok.',already_in_guild:'Kamu sudah ada di guild.',guild_full:'Guild sudah penuh (20 anggota).',not_in_guild:'Kamu belum gabung guild.',goal_not_reached:'Tujuan guild minggu ini belum tercapai.',not_enough_points:'Poin musim belum cukup (min 50).',not_owned:'Kamu belum punya bangunan ini.',already_owned:'Bangunan ini sudah kamu miliki.',no_capacity:'Kapasitas produksi penuh — ambil hasil dulu atau upgrade bangunan.',max_level:'Sudah level maksimal.',name_taken:'Nama guild sudah dipakai.',insufficient_coins:'Koin tidak cukup.',insufficient_item:'Jumlah item di inventaris tidak cukup.',invalid_values:'Nilai tidak valid.',invalid_plot:'Petak tidak valid.',already_watered:'Tanaman sudah disiram.',already_fertilized:'Tanaman sudah dipupuk.',no_energy:'Energi habis.',plot_occupied:'Petak sudah terisi.',no_pest:'Tidak ada hama di petak ini.',animal_hungry:'Hewan lapar — beri pakan dulu.',not_found:'Tidak ditemukan.',own_listing:'Tidak bisa membeli jualan sendiri.',listing_not_found:'Listing tidak ditemukan.',max_grid:'Grid sudah maksimal.',plots_max:'Petak sudah mencapai batas 100.',plots_stars_only:'Petak tambahan hanya bisa dibeli dengan Stars di Toko Stars.',mission_not_ready:'Misi belum siap diklaim.',quest_not_ready:'Misi Pemula belum siap diklaim.',not_done:'Syarat belum terpenuhi.',need_level:'Level belum cukup (min. Level 5).',amount_out_of_range:'Jumlah withdraw tidak valid.',already_pending:'Masih ada withdraw yang menunggu.',account_flagged:'Akun ditandai — hubungi admin.',rate_limited:'Terlalu cepat. Tunggu sebentar.',need_join_channel:'Gabung channel dulu untuk main. Ketuk tombol Gabung Channel.',ad_cooldown:'Iklan masih cooldown. Tunggu sebentar.',ad_daily_limit:'Batas hadiah iklan hari ini sudah habis.',unknown_action:'Aksi tidak dikenal.',server_error:'Server error. Coba lagi.',invalid_init_data:'Sesi tidak valid. Buka lagi dari Telegram.',values_too_large:'Nilai terlalu besar.',invalid_code:'Kode tidak ditemukan. Cek lagi kodenya ya.',code_expired:'Kode sudah kedaluwarsa.',code_fully_claimed:'Kode sudah habis diklaim semua pemain.'},
+en:{not_enough_coins:'Not enough Coins.',not_enough_energy:'Out of Energy. Wait for regen or watch an ad for +20 Energy.',plot_not_empty:'Plot already occupied.',plot_empty:'Plot is still empty.',no_seed:'Out of seeds. Buy some at the Seed Shop first.',not_ready:'Not ready to harvest yet.',no_fertilizer:'Out of fertilizer.',no_feed:'Out of feed. Buy feed first.',not_enough_item:'Not enough items in inventory.',level_too_low:'Level too low (min. Level 5).',min_withdraw:'Minimum withdrawal is 200,000 Coins.',cooldown:'Still on cooldown. Wait a little.',already_claimed:'Already claimed today.',mission_not_done:'Quest not finished yet.',invalid_destination:'Enter a valid FaucetPay email / username.',ad_limit:'Today\'s ad reward limit is reached.',invalid_action:'Unknown action.',unauthorized:'Invalid session. Reopen from Telegram.',level_locked:'Level too low for this. Level up first!',not_for_sale:'This item is not sold — it comes from harvest mutations.',no_skill_points:'No skill points. Level up to earn skill points.',insufficient_gems:'Not enough Harvest Gems.',daily_limit:'Daily limit reached. Try again tomorrow.',already_in_guild:'You are already in a guild.',guild_full:'Guild is full (20 members).',not_in_guild:'You have not joined a guild.',goal_not_reached:'This week\'s guild goal is not reached yet.',not_enough_points:'Not enough season points (min 50).',not_owned:'You do not own this building.',already_owned:'You already own this building.',no_capacity:'Production capacity full — collect results first or upgrade the building.',max_level:'Already at max level.',name_taken:'Guild name is taken.',insufficient_coins:'Not enough Coins.',insufficient_item:'Not enough items in inventory.',invalid_values:'Invalid values.',invalid_plot:'Invalid plot.',already_watered:'Already watered.',already_fertilized:'Already fertilized.',no_energy:'Out of Energy.',plot_occupied:'Plot already occupied.',no_pest:'No pest on this plot.',animal_hungry:'Animal is hungry — feed it first.',not_found:'Not found.',own_listing:'You cannot buy your own listing.',listing_not_found:'Listing not found.',max_grid:'Grid is already at max size.',plots_max:'Your farm already has the maximum 100 plots.',plots_stars_only:'Extra plots can only be bought with Stars in the Stars Shop.',mission_not_ready:'Quest is not ready to claim.',quest_not_ready:'Beginner Quest is not ready to claim.',not_done:'Requirements not met yet.',need_level:'Level too low (min. Level 5).',amount_out_of_range:'Invalid withdrawal amount.',already_pending:'A withdrawal is still pending.',account_flagged:'Account flagged — contact the admin.',rate_limited:'Too fast. Wait a moment.',need_join_channel:'Join the channel first to play. Tap the Join Channel button.',ad_cooldown:'Ad still on cooldown. Wait a moment.',ad_daily_limit:'Today\'s ad reward limit is reached.',unknown_action:'Unknown action.',server_error:'Server error. Try again.',invalid_init_data:'Invalid session. Reopen from Telegram.',values_too_large:'Value too large.',invalid_code:'Code not found. Please check the code again.',code_expired:'This code has expired.',code_fully_claimed:'This code has been fully claimed by other players.'},
+ru:{not_enough_coins:'Не хватает монет.',not_enough_energy:'Энергия кончилась. Подожди или посмотри рекламу (+20 энергии).',plot_not_empty:'Грядка уже занята.',plot_empty:'Грядка пока пуста.',no_seed:'Семена кончились. Купи в магазине семян.',not_ready:'Ещё не готово к сбору.',no_fertilizer:'Удобрение кончилось.',no_feed:'Корм кончился. Сначала купи корм.',not_enough_item:'В инвентаре не хватает предметов.',level_too_low:'Низкий уровень (мин. 5-й уровень).',min_withdraw:'Минимальный вывод — 200 000 монет.',cooldown:'Ещё перезарядка. Подожди немного.',already_claimed:'Сегодня уже забрано.',mission_not_done:'Задание ещё не выполнено.',invalid_destination:'Укажи правильный email / имя FaucetPay.',ad_limit:'Дневной лимит наград за рекламу исчерпан.',invalid_action:'Неизвестное действие.',unauthorized:'Неверная сессия. Открой игру заново из Telegram.',level_locked:'Низкий уровень для этого. Сначала повысь уровень!',not_for_sale:'Этот предмет не продаётся — только мутации при сборе урожая.',no_skill_points:'Нет очков навыков. Повышай уровень, чтобы их получать.',insufficient_gems:'Не хватает кристаллов.',daily_limit:'Дневной лимит исчерпан. Попробуй завтра.',already_in_guild:'Ты уже состоишь в гильдии.',guild_full:'Гильдия полна (20 участников).',not_in_guild:'Ты не состоишь в гильдии.',goal_not_reached:'Цель гильдии на этой неделе не достигнута.',not_enough_points:'Не хватает очков сезона (мин. 50).',not_owned:'У тебя нет этого здания.',already_owned:'Это здание у тебя уже есть.',no_capacity:'Производство переполнено — забери результат или улучши здание.',max_level:'Уже максимальный уровень.',name_taken:'Название гильдии занято.',insufficient_coins:'Не хватает монет.',insufficient_item:'В инвентаре не хватает предметов.',invalid_values:'Неверные значения.',invalid_plot:'Неверная грядка.',already_watered:'Уже полито.',already_fertilized:'Уже удобрено.',no_energy:'Энергия кончилась.',plot_occupied:'Грядка уже занята.',no_pest:'На этой грядке нет вредителей.',animal_hungry:'Животное голодно — сначала покорми.',not_found:'Не найдено.',own_listing:'Нельзя купить свой же лот.',listing_not_found:'Лот не найден.',max_grid:'Поле уже максимального размера.',plots_max:'У тебя уже максимум — 100 грядок.',plots_stars_only:'Дополнительные грядки можно купить только за Stars в магазине Stars.',mission_not_ready:'Задание ещё нельзя забрать.',quest_not_ready:'Задание новичка ещё нельзя забрать.',not_done:'Условия пока не выполнены.',need_level:'Низкий уровень (мин. 5-й уровень).',amount_out_of_range:'Неверная сумма вывода.',already_pending:'Вывод ещё ожидает решения.',account_flagged:'Аккаунт помечен — обратись к админу.',rate_limited:'Слишком быстро. Подожди немного.',ad_cooldown:'Реклама ещё на перезарядке. Подожди.',ad_daily_limit:'Дневной лимит наград за рекламу исчерпан.',unknown_action:'Неизвестное действие.',server_error:'Ошибка сервера. Попробуй ещё раз.',invalid_init_data:'Неверная сессия. Открой игру заново из Telegram.',values_too_large:'Слишком большое значение.'},
+es:{not_enough_coins:'No tienes suficientes monedas.',not_enough_energy:'Sin Energía. Espera o mira un anuncio para +20 de Energía.',plot_not_empty:'La parcela ya está ocupada.',plot_empty:'La parcela aún está vacía.',no_seed:'Sin semillas. Compra en la Tienda de Semillas.',not_ready:'Aún no está listo para cosechar.',no_fertilizer:'Sin abono.',no_feed:'Sin comida. Compra comida primero.',not_enough_item:'No tienes suficientes productos en el inventario.',level_too_low:'Nivel insuficiente (mín. Nivel 5).',min_withdraw:'El retiro mínimo es de 200.000 monedas.',cooldown:'Aún en enfriamiento. Espera un poco.',already_claimed:'Ya reclamado hoy.',mission_not_done:'Misión sin terminar.',invalid_destination:'Escribe un email / usuario de FaucetPay válido.',ad_limit:'Límite diario de recompensas de anuncios alcanzado.',invalid_action:'Acción desconocida.',unauthorized:'Sesión no válida. Abre de nuevo desde Telegram.',level_locked:'Nivel insuficiente. ¡Sube de nivel primero!',not_for_sale:'Este producto no se vende — se obtiene por mutación al cosechar.',no_skill_points:'Sin puntos de habilidad. Sube de nivel para ganarlos.',insufficient_gems:'No tienes suficientes Gemas.',daily_limit:'Límite diario alcanzado. Intenta mañana.',already_in_guild:'Ya estás en un gremio.',guild_full:'El gremio está lleno (20 miembros).',not_in_guild:'No estás en un gremio.',goal_not_reached:'La meta semanal del gremio aún no se alcanza.',not_enough_points:'Puntos de temporada insuficientes (mín. 50).',not_owned:'No tienes este edificio.',already_owned:'Ya tienes este edificio.',no_capacity:'Capacidad de producción llena — recoge resultados o mejora el edificio.',max_level:'Ya estás en el nivel máximo.',name_taken:'El nombre del gremio ya está en uso.',insufficient_coins:'No tienes suficientes monedas.',insufficient_item:'No tienes suficientes productos en el inventario.',invalid_values:'Valores no válidos.',invalid_plot:'Parcela no válida.',already_watered:'Ya está regado.',already_fertilized:'Ya está abonado.',no_energy:'Sin Energía.',plot_occupied:'La parcela ya está ocupada.',no_pest:'No hay plagas en esta parcela.',animal_hungry:'El animal tiene hambre — aliméntalo primero.',not_found:'No encontrado.',own_listing:'No puedes comprar tu propia oferta.',listing_not_found:'Oferta no encontrada.',max_grid:'El terreno ya está al máximo.',plots_max:'Tu granja ya tiene el máximo de 100 parcelas.',plots_stars_only:'Las parcelas extra solo se compran con Stars en la Tienda Stars.',mission_not_ready:'La misión aún no está lista para reclamar.',quest_not_ready:'La misión de principiante aún no está lista.',not_done:'Requisitos sin cumplir.',need_level:'Nivel insuficiente (mín. Nivel 5).',amount_out_of_range:'Cantidad de retiro no válida.',already_pending:'Aún hay un retiro pendiente.',account_flagged:'Cuenta marcada — contacta al admin.',rate_limited:'Demasiado rápido. Espera un momento.',ad_cooldown:'El anuncio aún está en enfriamiento. Espera.',ad_daily_limit:'Límite diario de recompensas de anuncios alcanzado.',unknown_action:'Acción desconocida.',server_error:'Error del servidor. Intenta de nuevo.',invalid_init_data:'Sesión no válida. Abre de nuevo desde Telegram.',values_too_large:'Valor demasiado grande.'},
+pt:{not_enough_coins:'Moedas insuficientes.',not_enough_energy:'Sem Energia. Espere ou assista a um anúncio para +20 de Energia.',plot_not_empty:'O canteiro já está ocupado.',plot_empty:'O canteiro ainda está vazio.',no_seed:'Sem sementes. Compre na Loja de Sementes.',not_ready:'Ainda não está pronto para colher.',no_fertilizer:'Sem adubo.',no_feed:'Sem ração. Compre ração primeiro.',not_enough_item:'Itens insuficientes no inventário.',level_too_low:'Nível insuficiente (mín. Nível 5).',min_withdraw:'O saque mínimo é de 200.000 moedas.',cooldown:'Ainda em espera. Aguarde um pouco.',already_claimed:'Já resgatado hoje.',mission_not_done:'Missão ainda não concluída.',invalid_destination:'Informe um email / usuário FaucetPay válido.',ad_limit:'Limite diário de recompensas de anúncios atingido.',invalid_action:'Ação desconhecida.',unauthorized:'Sessão inválida. Reabra pelo Telegram.',level_locked:'Nível insuficiente. Suba de nível primeiro!',not_for_sale:'Este item não é vendido — vem de mutação na colheita.',no_skill_points:'Sem pontos de habilidade. Suba de nível para ganhar.',insufficient_gems:'Gemas insuficientes.',daily_limit:'Limite diário atingido. Tente amanhã.',already_in_guild:'Você já está em uma guilda.',guild_full:'A guilda está cheia (20 membros).',not_in_guild:'Você não está em uma guilda.',goal_not_reached:'A meta semanal da guilda ainda não foi atingida.',not_enough_points:'Pontos de temporada insuficientes (mín. 50).',not_owned:'Você não tem este edifício.',already_owned:'Você já tem este edifício.',no_capacity:'Capacidade de produção cheia — colete os resultados ou melhore o edifício.',max_level:'Já está no nível máximo.',name_taken:'O nome da guilda já está em uso.',insufficient_coins:'Moedas insuficientes.',insufficient_item:'Itens insuficientes no inventário.',invalid_values:'Valores inválidos.',invalid_plot:'Canteiro inválido.',already_watered:'Já está regado.',already_fertilized:'Já está adubado.',no_energy:'Sem Energia.',plot_occupied:'O canteiro já está ocupado.',no_pest:'Não há pragas neste canteiro.',animal_hungry:'O animal está com fome — alimente primeiro.',not_found:'Não encontrado.',own_listing:'Você não pode comprar seu próprio anúncio.',listing_not_found:'Anúncio não encontrado.',max_grid:'O terreno já está no máximo.',plots_max:'Sua fazenda já tem o máximo de 100 canteiros.',plots_stars_only:'Canteiros extras só podem ser comprados com Stars na Loja Stars.',mission_not_ready:'A missão ainda não está pronta para resgatar.',quest_not_ready:'A missão de iniciante ainda não está pronta.',not_done:'Requisitos ainda não cumpridos.',need_level:'Nível insuficiente (mín. Nível 5).',amount_out_of_range:'Valor de saque inválido.',already_pending:'Ainda há um saque pendente.',account_flagged:'Conta sinalizada — fale com o admin.',rate_limited:'Rápido demais. Aguarde um momento.',ad_cooldown:'O anúncio ainda está em espera. Aguarde.',ad_daily_limit:'Limite diário de recompensas de anúncios atingido.',unknown_action:'Ação desconhecida.',server_error:'Erro do servidor. Tente novamente.',invalid_init_data:'Sessão inválida. Reabra pelo Telegram.',values_too_large:'Valor muito grande.'}
 };
 var LANG = 'en';
 var LOCALES = {id:'id-ID', en:'en-US', ru:'ru-RU', es:'es-ES', pt:'pt-BR'};
@@ -1720,6 +1720,7 @@ function renderAll(){
   if (!S) return;
   renderHUD(); renderWeather(); renderQuests(); renderGrid(); renderAnimals(); renderMarket(); renderMissions(); renderWallet(); renderSeedPicker();
   renderProduction(); renderGuild(); renderSeason(); renderSkills(); renderAchievementsV2(); renderReferral();
+  try { renderStars(); } catch(e){}
   try { updateJoinGate(); } catch(e){ console.error('updateJoinGate gagal:', e); }
 }
 var prevCoinsHud = null;
@@ -1771,9 +1772,11 @@ function plotRemaining(p){
 var prevPlotCrops = {};
 function renderGrid(){
   var u = S.user || {};
-  var size = u.grid_size || 3;
+  var nPlots = (S.plots || []).length || u.plots_count || 10;
+  var cols = Math.min(6, Math.ceil(Math.sqrt(nPlots)));
   var newPlotCrops = {};
-  var grid = $('grid'); grid.className = 'grid g' + size;
+  var grid = $('grid'); grid.className = 'grid';
+  grid.style.gridTemplateColumns = 'repeat(' + cols + ',1fr)';
   var plots = S.plots || [];
   if (!plots.length) { grid.innerHTML = '<div class="empty"><div class="big">🌱</div>' + t('no_plots') + '</div>'; return; }
   var html = '';
@@ -1811,8 +1814,7 @@ function renderGrid(){
   grid.querySelectorAll('.plot').forEach(function(el){
     el.addEventListener('click', function(){ onPlotClick(parseInt(el.getAttribute('data-plot'), 10), el); });
   });
-  var total = size * size;
-  $('upgrade-info').textContent = t('upgrade_info', {size: size, total: total});
+  $('plots-info').textContent = t('plots_info', {n: nPlots, max: (u.plots_max || 100)});
   // v3.4: sinkronkan tampilan 3D (bila aktif); gagalnya 3D tidak merusak 2D
   if (typeof Farm3D !== 'undefined') { try { Farm3D.sync(S); } catch(e){ console.error('Farm3D.sync gagal:', e); } }
 }
@@ -2202,7 +2204,7 @@ function renderMissions(){
     '<div>' + t('stat_level') + '<b>' + t('level_label', {n: (u.level||1)}) + '</b></div>' +
     '<div>' + t('stat_xp') + '<b>' + fmt(u.xp||0) + ' XP</b></div>' +
     '<div>' + t('stat_streak') + '<b>🔥 ' + (u.login_streak||0) + '</b></div>' +
-    '<div>' + t('stat_grid') + '<b>' + (u.grid_size||3) + '×' + (u.grid_size||3) + '</b></div>' +
+    '<div>' + t('stat_grid') + '<b>' + (u.plots_count || (S.plots||[]).length || 10) + '/' + (u.plots_max || 100) + '</b></div>' +
     '<div>' + t('stat_animals') + '<b>' + ((S.animals||[]).length) + '</b></div>' +
     '<div>' + t('stat_double') + '<b>' + (u.double_next ? t('stat_double_yes') : t('stat_double_no')) + '</b></div>';
 }
@@ -2468,7 +2470,11 @@ $('btn-plant').addEventListener('click', function(){
   });
 });
 $('btn-cancel-seed').addEventListener('click', function(){ $('seed-picker-card').style.display = 'none'; selectedPlot = null; selectedCrop = null; });
-$('btn-upgrade').addEventListener('click', function(){ doAction('upgrade_grid', {}, t('toast_upgrade'), this); });
+$('btn-add-plots').addEventListener('click', function(){
+  var b = document.querySelector('nav button[data-tab="dompet"]');
+  if (b) b.click();
+  setTimeout(function(){ var el = $('stars-list'); if (el) el.scrollIntoView({behavior:'smooth', block:'center'}); }, 350);
+});
 $('btn-ad-energy').addEventListener('click', function(){ watchRewardedAd('energy'); });
 document.querySelectorAll('[data-ad]').forEach(function(b){
   b.addEventListener('click', function(){
@@ -2566,6 +2572,9 @@ var STAR_PRODUCTS_FALLBACK = [
   {id:'gems100', title:'100 Permata Panen', desc:'100 💎 Permata Panen', stars:150},
   {id:'starter', title:'Paket Pemula', desc:'5.000 Koin + 5 💎 Permata Panen', stars:50},
   {id:'energy', title:'Energi Penuh', desc:'Energi penuh (+50)', stars:15},
+  {id:'plots5', title:'+5 Petak Kebun', desc:'Tambah 5 petak tanam permanen', stars:30, plots:5},
+  {id:'plots10', title:'+10 Petak Kebun', desc:'Tambah 10 petak tanam permanen', stars:50, plots:10},
+  {id:'plots25', title:'+25 Petak Kebun', desc:'Tambah 25 petak tanam permanen', stars:100, plots:25},
 ];
 var starProducts = STAR_PRODUCTS_FALLBACK.slice();
 async function loadStarsProducts(){
@@ -2575,7 +2584,7 @@ async function loadStarsProducts(){
     if (data && data.products) {
       starProducts = Object.keys(data.products).map(function(id){
         var p = data.products[id];
-        return {id: id, title: p.title, desc: p.desc, stars: p.stars};
+        return {id: id, title: p.title, desc: p.desc, stars: p.stars, plots: p.plots || 0};
       });
     }
   } catch(e){ /* pakai daftar fallback di atas */ }
@@ -2583,9 +2592,16 @@ async function loadStarsProducts(){
 }
 function renderStars(){
   var el = $('stars-list'); if (!el) return;
+  var myPlots = (S && S.user && S.user.plots_count) || 10;
+  var maxPlots = (S && S.user && S.user.plots_max) || 100;
   el.innerHTML = starProducts.map(function(p){
-    return '<div class="price-row"><div><b>' + p.title + '</b><div class="muted">' + p.desc + '</div></div>' +
-      '<button class="btn gold small" data-stars="' + p.id + '">⭐ ' + p.stars + '</button></div>';
+    var note = '', dis = '';
+    if (p.plots) {
+      note = '<div class="muted">' + t('plots_yours', {n: myPlots, max: maxPlots}) + '</div>';
+      if (myPlots + p.plots > maxPlots) { dis = ' disabled'; note += '<div class="muted">' + t('plots_full_note') + '</div>'; }
+    }
+    return '<div class="price-row"><div><b>' + p.title + '</b><div class="muted">' + p.desc + '</div>' + note + '</div>' +
+      '<button class="btn gold small" data-stars="' + p.id + '"' + dis + '>⭐ ' + p.stars + '</button></div>';
   }).join('');
   el.querySelectorAll('[data-stars]').forEach(function(b){
     b.addEventListener('click', function(){ buyStars(b.getAttribute('data-stars'), b); });
@@ -2603,7 +2619,7 @@ async function buyStars(productId, btn){
       else if (status === 'cancelled') { toast(t('stars_cancelled'), true); }
       // 'pending': biarkan — status akhir dikirim bot setelah bayar
     });
-  } catch(e){ toast(t('stars_err'), true); }
+  } catch(e){ toast((e && e.message === 'plots_max') ? errText('plots_max') : t('stars_err'), true); }
   finally { if (btn) btn.disabled = false; }
 }
 $('wd-coins').addEventListener('input', updateWdPreview);
@@ -2794,9 +2810,9 @@ var Farm3D = (function(){
       document.head.appendChild(s);
     });
   }
-  function plotPos(idx, size){
-    var row = Math.floor(idx / size), col = idx % size;
-    return {x: (col - (size - 1) / 2) * SPACING, z: (row - (size - 1) / 2) * SPACING};
+  function plotPos(idx, cols, rows){
+    var row = Math.floor(idx / cols), col = idx % cols;
+    return {x: (col - (cols - 1) / 2) * SPACING, z: (row - (rows - 1) / 2) * SPACING};
   }
   function localProgress(p){
     if (!p || !p.crop) return 0;
@@ -2814,8 +2830,8 @@ var Farm3D = (function(){
     if (pr < 1) return 2;
     return 3;
   }
-  function plotSig(plots, size){
-    var s = 'n' + size + ';';
+  function plotSig(plots, n){
+    var s = 'n' + n + ';';
     for (var i = 0; i < plots.length; i++){
       var p = plots[i];
       s += p.idx + ':' + (p.crop || '') + ':' + cropStageOf(p) + ':' + (p.ready ? 1 : 0) + ':' +
@@ -2836,7 +2852,7 @@ var Farm3D = (function(){
       THREE = T;
       try { buildScene(); } catch(e){ console.error('Farm3D build gagal:', e); failInit(); return; }
       state = 'ready';
-      if (lastPlots) { lastSig = ''; sync({plots: lastPlots, user: {grid_size: lastGridSize || 3}}); }
+      if (lastPlots) { lastSig = ''; sync({plots: lastPlots, user: {plots_count: lastGridSize || lastPlots.length}}); }
       applyView();
       updateLoop();
     }).catch(function(e){
@@ -3026,31 +3042,31 @@ var Farm3D = (function(){
   }
   function sync(stateObj){
     if (!stateObj || !stateObj.plots || !stateObj.plots.length) return;
-    var size = (stateObj.user && stateObj.user.grid_size) || 3;
+    var n = stateObj.plots.length;
     lastPlots = stateObj.plots;
-    lastGridSize = size;
+    lastGridSize = n;
     lastSyncAt = Date.now();
     if (state === 'idle' && pref === '3d') { tryInit(); return; }
     if (state !== 'ready') return;
-    var sig = plotSig(stateObj.plots, size);
-    if (sig !== lastSig || size !== lastGridSize) {
-      lastSig = sig; lastGridSize = size;
-      rebuildPlots(stateObj.plots, size);
+    var sig = plotSig(stateObj.plots, n);
+    if (sig !== lastSig) {
+      lastSig = sig;
+      rebuildPlots(stateObj.plots, n);
     }
     applyView();
   }
-  function rebuildPlots(plots, size){
+  function rebuildPlots(plots, n){
     var i, p;
     disposeGroup(gridGroup);
     gridGroup.clear();
     plotSlots = [];
-    var half = (size - 1) / 2 * SPACING;
-    var slab = box(size * SPACING + 2.6, 0.3, size * SPACING + 2.6, 0x9c8a6a, 0, -0.16, 0);
+    var cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols);
+    var slab = box(cols * SPACING + 2.6, 0.3, rows * SPACING + 2.6, 0x9c8a6a, 0, -0.16, 0);
     slab.castShadow = false; slab.receiveShadow = true;
     gridGroup.add(slab);
     for (i = 0; i < plots.length; i++){
       p = plots[i];
-      var pos = plotPos(p.idx, size);
+      var pos = plotPos(p.idx, cols, rows);
       var group = new THREE.Group();
       group.position.set(pos.x, 0, pos.z);
       group.userData.plotIdx = p.idx;

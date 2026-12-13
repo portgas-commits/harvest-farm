@@ -89,7 +89,9 @@ ENERGY_MAX = 50
 ENERGY_REGEN_SECS = 120       # 1 energi per 2 menit
 ENERGY_COST_ACTION = 1        # tanam/siram/panen/pupuk = 1 energi
 
-GRID_PRICES = {3: 0, 4: 5_000, 5: 20_000}  # ukuran grid -> harga upgrade
+GRID_PRICES = {3: 0, 4: 5_000, 5: 20_000}  # ukuran grid -> harga upgrade (lama, v3.7 diganti Stars)
+PLOTS_FREE = 10   # v3.7: petak gratis untuk semua pemain
+PLOTS_MAX = 100   # v3.7: batas petak; tambahan dibeli dengan Stars
 FERTILIZER_PRICE = 300        # pupuk: percepat 50%
 FEED_PRICE = 100              # pakan hewan (1x makan = kenyang 12 jam)
 FEED_DURATION_SECS = 12 * 3600
@@ -192,6 +194,16 @@ STAR_PRODUCTS = {
     "energy":  {"stars": 15,  "title": "Energi Penuh",
                 "desc": "Isi energi sampai penuh (50).",
                 "gems": 0, "coins": 0, "energy": ENERGY_MAX},
+    # v3.7: paket petak tanam (permanen, maks 100 petak)
+    "plots5":  {"stars": 30,  "title": "+5 Petak Kebun",
+                "desc": "Tambah 5 petak tanam permanen.",
+                "gems": 0, "coins": 0, "energy": 0, "plots": 5},
+    "plots10": {"stars": 50,  "title": "+10 Petak Kebun",
+                "desc": "Tambah 10 petak tanam permanen.",
+                "gems": 0, "coins": 0, "energy": 0, "plots": 10},
+    "plots25": {"stars": 100, "title": "+25 Petak Kebun",
+                "desc": "Tambah 25 petak tanam permanen.",
+                "gems": 0, "coins": 0, "energy": 0, "plots": 25},
 }
 # --- Wajib join channel: pemain harus join channel Harvest Farm dulu ---
 # Channel: @flashminer_game (judul "🌾 Harvest Farm"), id -1004395345796.
@@ -647,12 +659,37 @@ def db() -> sqlite3.Connection:
         "language TEXT NOT NULL DEFAULT 'id'",
         # v3.3.2: tanggal terakhir klaim Bonus Harian (1x/hari)
         "last_daily_claim TEXT NOT NULL DEFAULT ''",
+        # v3.7: jumlah petak (gratis 10, maks 100, tambahan via Stars)
+        "plots_count INTEGER NOT NULL DEFAULT 10",
     ):
         col = coldef.split()[0]
         if col not in existing:
             conn.execute(f"ALTER TABLE users ADD COLUMN {coldef}")
+    if "plots_count" not in existing:
+        # v3.7 backfill: pemain yang sudah upgrade grid pakai koin
+        # mempertahankan petaknya (16/25); yang lain naik 9 -> 10 gratis.
+        conn.execute(
+            "UPDATE users SET plots_count = grid_size * grid_size"
+            " WHERE grid_size > 3")
     conn.commit()
     return conn
+
+
+def plots_count_of(row) -> int:
+    """v3.7: jumlah petak pemain (10..100)."""
+    try:
+        n = int(row["plots_count"])
+    except (KeyError, TypeError, ValueError, IndexError):
+        n = PLOTS_FREE
+    return max(PLOTS_FREE, min(PLOTS_MAX, n))
+
+
+def ensure_plots(conn: sqlite3.Connection, uid: int, n: int) -> None:
+    """Pastikan baris petak 0..n-1 ada (INSERT OR IGNORE, murah)."""
+    for i in range(n):
+        conn.execute(
+            "INSERT OR IGNORE INTO plots (user_id, idx) VALUES (?, ?)",
+            (uid, i))
 
 
 def _json_loads(raw: str, default):
@@ -678,12 +715,11 @@ def get_or_create_user(conn: sqlite3.Connection, user: dict) -> sqlite3.Row:
         )
         conn.commit()
         row = conn.execute("SELECT * FROM users WHERE user_id = ?", (uid,)).fetchone()
-        for i in range(9):
-            conn.execute(
-                "INSERT OR IGNORE INTO plots (user_id, idx) VALUES (?, ?)",
-                (uid, i))
+        ensure_plots(conn, uid, PLOTS_FREE)
         conn.commit()
         return row
+    ensure_plots(conn, uid, plots_count_of(row))  # v3.7: lengkapi petak lama
+    conn.commit()
     # Bonus login harian: streak naik kalau hari baru.
     # v3.3.2: streak naik saat login, tapi bonus HANYA dibayar lewat
     # tombol "Klaim Bonus Harian" (claim_daily, 1x/hari). Sebelumnya
@@ -1302,6 +1338,7 @@ def build_state(conn: sqlite3.Connection, user: dict) -> dict:
     w = weather_now()
     ev = event_now()
     season = season_now()
+    ensure_plots(conn, uid, plots_count_of(row))
     plots = plot_view(conn, uid, w, ev)
     animals = animal_view(conn, uid)
     inventory = _json_loads(row["inventory"], {})
@@ -1373,6 +1410,8 @@ def build_state(conn: sqlite3.Connection, user: dict) -> dict:
             "max_level": MAX_LEVEL,
             "energy": int(row["energy"]), "energy_max": ENERGY_MAX,
             "grid_size": int(row["grid_size"]),
+            "plots_count": plots_count_of(row),
+            "plots_max": PLOTS_MAX,
             "fertilizer": int(row["fertilizer"]), "feed": int(row["feed"]),
             "double_next": bool(row["double_next"]),
             "login_streak": int(row["login_streak"]),
@@ -1585,21 +1624,8 @@ def do_action(conn: sqlite3.Connection, user: dict, body: dict) -> dict:
                 "message": f"Beli {qty}x Pupuk (-{cost} Koin)."}
 
     if action == "upgrade_grid":
-        cur = int(row["grid_size"])
-        nxt = cur + 1
-        if nxt not in GRID_PRICES:
-            return {"error": "max_grid"}
-        cost = GRID_PRICES[nxt]
-        if row["coins"] < cost:
-            return {"error": "insufficient_coins"}
-        conn.execute("UPDATE users SET coins = coins - ?, grid_size = ?"
-                     " WHERE user_id = ?", (cost, nxt, uid))
-        for i in range(cur * cur, nxt * nxt):
-            conn.execute("INSERT OR IGNORE INTO plots (user_id, idx)"
-                         " VALUES (?, ?)", (uid, i))
-        conn.commit()
-        return {"ok": True, "state": build_state(conn, user),
-                "message": f"Kebun diperluas jadi {nxt}x{nxt}! 🎉"}
+        # v3.7: petak tambahan hanya lewat Stars (Toko Stars).
+        return {"error": "plots_stars_only"}
 
     if action == "sell":  # jual ke Pasar NPC
         item = str(body.get("item", ""))
@@ -2469,6 +2495,13 @@ def create_stars_invoice(conn: sqlite3.Connection, user: dict,
         return {"error": "invalid_product"}
     uid = int(user["id"])
     # Payload unik per pesanan (<=128 byte, syarat Bot API).
+    if item.get("plots"):
+        urow = conn.execute(
+            "SELECT plots_count FROM users WHERE user_id = ?",
+            (uid,)).fetchone()
+        cur_plots = plots_count_of(urow) if urow else PLOTS_FREE
+        if cur_plots + int(item["plots"]) > PLOTS_MAX:
+            return {"error": "plots_max"}
     payload = "stars_%s_%d_%s" % (product, uid, secrets.token_hex(8))
     now = now_ts()
     conn.execute(
@@ -2531,6 +2564,13 @@ def credit_star_order(conn: sqlite3.Connection, payload: str,
         if item["coins"]:
             conn.execute("UPDATE users SET coins = coins + ? WHERE user_id = ?",
                          (item["coins"], uid))
+        if item.get("plots"):
+            cur_plots = plots_count_of(user_row)
+            new_plots = min(PLOTS_MAX, cur_plots + int(item["plots"]))
+            conn.execute(
+                "UPDATE users SET plots_count = ? WHERE user_id = ?",
+                (new_plots, uid))
+            ensure_plots(conn, uid, new_plots)
         if item["energy"]:
             # Energi langsung penuh — tanpa regen dulu (nilai lama
             # ditimpa, jadi regen tidak perlu; juga regen_energy
@@ -2553,7 +2593,8 @@ def credit_star_order(conn: sqlite3.Connection, payload: str,
                     payload, uid, row["product"], row["stars"])
         return {"ok": True, "product": row["product"],
                 "gems": item["gems"], "coins": item["coins"],
-                "energy": item["energy"]}
+                "energy": item["energy"],
+                "plots": int(item.get("plots", 0))}
     except Exception:
         try:
             conn.rollback()
@@ -3063,6 +3104,7 @@ class ApiHandler(BaseHTTPRequestHandler):
         elif path == "/api/stars/products":  # Toko Stars (tanpa auth)
             self._send_json(200, {"ok": True, "products": {
                 pid: {"stars": v["stars"], "title": v["title"],
+                      "plots": int(v.get("plots", 0)),
                       "desc": v["desc"]}
                 for pid, v in STAR_PRODUCTS.items()}})
         elif path == "/api/guilds":  # v2
@@ -3722,11 +3764,24 @@ async def stars_pre_checkout(update: Update,
     conn = db()
     try:
         row = conn.execute(
-            "SELECT status FROM star_orders WHERE payload = ?",
-            (payload,)).fetchone()
+            "SELECT status, product, user_id FROM star_orders"
+            " WHERE payload = ?", (payload,)).fetchone()
+        plots_full = False
+        if row and row["status"] == "created":
+            item = STAR_PRODUCTS.get(row["product"], {})
+            if item.get("plots"):
+                urow = conn.execute(
+                    "SELECT plots_count FROM users WHERE user_id = ?",
+                    (int(row["user_id"]),)).fetchone()
+                cur_plots = plots_count_of(urow) if urow else PLOTS_FREE
+                plots_full = cur_plots + int(item["plots"]) > PLOTS_MAX
     finally:
         conn.close()
-    if row and row["status"] in ("created", "paid"):
+    if plots_full:
+        await query.answer(
+            ok=False,
+            error_message="Petak kebunmu sudah mencapai batas 100.")
+    elif row and row["status"] in ("created", "paid"):
         await query.answer(ok=True)
     else:
         logger.warning("Stars: pre-checkout payload tidak dikenal: %s",
@@ -3770,6 +3825,8 @@ async def stars_successful_payment(update: Update,
         parts.append("+%d 🪙 Koin" % result["coins"])
     if result.get("energy"):
         parts.append("⚡ Energi penuh")
+    if result.get("plots"):
+        parts.append("+%d 🌱 Petak Kebun" % result["plots"])
     text = ("🎉 *Pembayaran Stars berhasil!*\n\n"
             "Kamu membeli *%s* (%s ⭐).\n%s sudah masuk ke akunmu. "
             "Selamat bertani! 🌾" % (
