@@ -273,6 +273,25 @@ MISSIONS_POOL = [
     ("produksi", "Selesaikan 1 produksi", 1, 500),  # v2
 ]
 
+# v3.6: Misi Pemula berantai — (id, target, hadiah koin, hadiah permata).
+# Judul/deskripsi dilokalkan di frontend berdasarkan id.
+BEGINNER_QUESTS = [
+    ("tanam1", 1, 100, 0),    # tanam benih pertama
+    ("siram1", 1, 100, 0),    # siram tanaman pertama
+    ("panen1", 1, 200, 0),    # panen pertama
+    ("jual1", 1, 200, 0),     # jual pertama di Pasar NPC
+    ("hewan1", 1, 300, 1),    # beli hewan pertama
+    ("level3", 3, 500, 2),    # capai Level 3
+]
+QUEST_TARGETS = {q[0]: q[1] for q in BEGINNER_QUESTS}
+
+# v3.6: notifikasi "panenan siap" lewat bot Telegram
+NOTIFY_SCAN_SECS = 300          # pindai tiap 5 menit
+NOTIFY_MIN_INTERVAL = 4 * 3600  # maks 1 notifikasi per 4 jam per pemain
+NOTIFY_IDLE_SECS = 1800         # hanya bila pemain tidak aktif 30 menit
+NOTIFY_QUIET_START = 23         # jam tenang WIB 23:00-06:00
+NOTIFY_QUIET_END = 6
+
 ACHIEVEMENTS = [
     (1, "🌱 Petani Pemula", "Capai Level 1"),
     (5, "🚜 Petani Andal", "Capai Level 5"),
@@ -473,6 +492,22 @@ def db() -> sqlite3.Connection:
         "  day TEXT NOT NULL, progress INTEGER NOT NULL DEFAULT 0,"
         "  claimed INTEGER NOT NULL DEFAULT 0,"
         "  PRIMARY KEY (user_id, mission_id, day))"
+    )
+    # v3.6: Misi Pemula berantai + keadaan notifikasi panen
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS beginner_quests ("
+        "  user_id INTEGER NOT NULL, quest_id TEXT NOT NULL,"
+        "  progress INTEGER NOT NULL DEFAULT 0,"
+        "  claimed INTEGER NOT NULL DEFAULT 0,"
+        "  PRIMARY KEY (user_id, quest_id))"
+    )
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS notify_state ("
+        "  user_id INTEGER PRIMARY KEY,"
+        "  enabled INTEGER NOT NULL DEFAULT 1,"
+        "  blocked INTEGER NOT NULL DEFAULT 0,"
+        "  last_notified_at INTEGER NOT NULL DEFAULT 0,"
+        "  last_seen_at INTEGER NOT NULL DEFAULT 0)"
     )
     conn.execute(
         "CREATE TABLE IF NOT EXISTS withdrawals ("
@@ -982,6 +1017,172 @@ def daily_missions(conn: sqlite3.Connection, uid: int) -> list[dict]:
 
 
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# v3.6: Misi Pemula + notifikasi panen siap
+# ---------------------------------------------------------------------------
+def bump_quest(conn: sqlite3.Connection, uid: int, qid: str, n: int = 1) -> None:
+    if qid not in QUEST_TARGETS:
+        return
+    conn.execute(
+        "INSERT OR IGNORE INTO beginner_quests (user_id, quest_id) VALUES (?, ?)",
+        (uid, qid))
+    conn.execute(
+        "UPDATE beginner_quests SET progress = progress + ?"
+        " WHERE user_id = ? AND quest_id = ?", (n, uid, qid))
+    conn.commit()
+
+
+def beginner_quests_state(conn: sqlite3.Connection, uid: int,
+                          row: sqlite3.Row) -> list[dict]:
+    """Keadaan Misi Pemula. Progres diturunkan juga dari statistik lama
+    supaya pemain veteran tidak disuruh mengulang dari nol."""
+    stored = {r["quest_id"]: r for r in conn.execute(
+        "SELECT quest_id, progress, claimed FROM beginner_quests"
+        " WHERE user_id = ?", (uid,)).fetchall()}
+    animals_n = conn.execute(
+        "SELECT COUNT(*) AS c FROM animals WHERE user_id = ?",
+        (uid,)).fetchone()["c"]
+    harvested = int(row["total_harvest"]) > 0
+    derived = {
+        "tanam1": 1 if harvested else 0,
+        "siram1": 1 if harvested else 0,
+        "panen1": 1 if harvested else 0,
+        "jual1": 1 if int(row["total_sold"]) > 0 else 0,
+        "hewan1": 1 if animals_n > 0 else 0,
+        "level3": level_from_xp(int(row["xp"])),
+    }
+    out = []
+    for qid, target, coins, gems in BEGINNER_QUESTS:
+        r = stored.get(qid)
+        prog = max(int(r["progress"]) if r else 0, derived.get(qid, 0))
+        prog = min(prog, target)
+        out.append({"id": qid, "target": target, "progress": prog,
+                    "reward_coins": coins, "reward_gems": gems,
+                    "done": prog >= target,
+                    "claimed": bool(r["claimed"]) if r else False})
+    return out
+
+
+def notify_enabled(conn: sqlite3.Connection, uid: int) -> bool:
+    r = conn.execute("SELECT enabled FROM notify_state WHERE user_id = ?",
+                     (uid,)).fetchone()
+    return True if r is None else bool(r["enabled"])
+
+
+def touch_seen(conn: sqlite3.Connection, uid: int) -> None:
+    conn.execute(
+        "INSERT INTO notify_state (user_id, last_seen_at) VALUES (?, ?)"
+        " ON CONFLICT(user_id) DO UPDATE SET last_seen_at = excluded.last_seen_at",
+        (uid, now_ts()))
+    conn.commit()
+
+
+def plot_ready_count(conn: sqlite3.Connection, uid: int, w: dict) -> int:
+    """Hitung petak siap panen TANPA efek samping (scan notifikasi tidak
+    boleh memunculkan hama seperti plot_view)."""
+    rows = conn.execute(
+        "SELECT * FROM plots WHERE user_id = ? AND crop IS NOT NULL",
+        (uid,)).fetchall()
+    if not rows:
+        return 0
+    urow = conn.execute("SELECT skills FROM users WHERE user_id = ?",
+                        (uid,)).fetchone()
+    skills = _json_loads(urow["skills"], {}) if urow else {}
+    now = now_ts()
+    ready = 0
+    for r in rows:
+        grow = CROPS[r["crop"]][3]
+        factor = w["factor"] * (1 - 0.05 * skill_level(skills, "bertani"))
+        if w["kind"] == "panas" and r["water_count"] < 2:
+            factor *= 1.5
+        if r["water_count"] > 0 and w["kind"] != "hujan":
+            factor *= 0.75
+        if r["fertilized"]:
+            factor *= 0.5
+        if r["speed_boost_until"] and now < r["speed_boost_until"]:
+            factor *= 0.5
+        if now - int(r["planted_at"] or now) >= grow * factor:
+            ready += 1
+    return ready
+
+
+def _wib_hour(ts: int | None = None) -> int:
+    return (time.gmtime(ts if ts is not None else now_ts()).tm_hour + 7) % 24
+
+
+def send_telegram_message(uid: int, text: str) -> str:
+    """Kirim pesan bot ke pemain. Return 'ok' | 'blocked' | 'error'."""
+    if not BOT_TOKEN:
+        logger.info("notify dry-run -> %s: %s", uid, text[:60])
+        return "ok"
+    payload = json.dumps({
+        "chat_id": uid, "text": text, "parse_mode": "Markdown",
+        "reply_markup": {"inline_keyboard": [[
+            {"text": "▶️ Main Sekarang",
+             "url": "https://t.me/harvestfarm_game_bot/harvestfarm"}]]},
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
+        data=payload, headers={"Content-Type": "application/json"},
+        method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        return "ok" if data.get("ok") else "error"
+    except urllib.error.HTTPError as e:
+        return "blocked" if e.code == 403 else "error"
+    except Exception:
+        return "error"
+
+
+def notify_scan_once() -> None:
+    now = now_ts()
+    hour = _wib_hour(now)
+    if hour >= NOTIFY_QUIET_START or hour < NOTIFY_QUIET_END:
+        return
+    conn = db()
+    try:
+        w = weather_now()
+        users = conn.execute(
+            "SELECT u.user_id FROM users u"
+            " LEFT JOIN notify_state n ON n.user_id = u.user_id"
+            " WHERE COALESCE(n.enabled, 1) = 1 AND COALESCE(n.blocked, 0) = 0"
+            " AND COALESCE(n.last_notified_at, 0) <= ?"
+            " AND COALESCE(n.last_seen_at, 0) <= ?",
+            (now - NOTIFY_MIN_INTERVAL, now - NOTIFY_IDLE_SECS)).fetchall()
+        for u in users:
+            uid = int(u["user_id"])
+            n_ready = plot_ready_count(conn, uid, w)
+            if n_ready < 1:
+                continue
+            text = (f"🌾 *Panenanmu siap!*\n{n_ready} tanaman di kebunmu "
+                    "sudah matang. Panen sekarang sebelum hama datang! 🧺")
+            res = send_telegram_message(uid, text)
+            if res == "ok":
+                conn.execute(
+                    "INSERT INTO notify_state (user_id, last_notified_at)"
+                    " VALUES (?, ?)"
+                    " ON CONFLICT(user_id) DO UPDATE"
+                    " SET last_notified_at = excluded.last_notified_at",
+                    (uid, now))
+            elif res == "blocked":
+                conn.execute(
+                    "INSERT INTO notify_state (user_id, blocked) VALUES (?, 1)"
+                    " ON CONFLICT(user_id) DO UPDATE SET blocked = 1", (uid,))
+            conn.commit()
+    finally:
+        conn.close()
+
+
+def notify_loop() -> None:
+    while True:
+        try:
+            notify_scan_once()
+        except Exception:
+            logger.exception("notify_scan gagal")
+        time.sleep(NOTIFY_SCAN_SECS)
+
+
 # State game (server-side — pertumbuhan, hama, hewan, pasar)
 # ---------------------------------------------------------------------------
 def plot_view(conn: sqlite3.Connection, uid: int, w: dict,
@@ -1081,6 +1282,7 @@ def animal_view(conn: sqlite3.Connection, uid: int) -> list[dict]:
 def build_state(conn: sqlite3.Connection, user: dict) -> dict:
     row = regen_energy(conn, get_or_create_user(conn, user))
     uid = int(user["id"])
+    touch_seen(conn, uid)  # v3.6: tandai pemain aktif (untuk notifikasi)
     row = ensure_season(conn, uid, row)  # v2: reset poin musim bila perlu
     w = weather_now()
     ev = event_now()
@@ -1091,7 +1293,17 @@ def build_state(conn: sqlite3.Connection, user: dict) -> dict:
     seeds = _json_loads(row["seeds"], {})
     missions = daily_missions(conn, uid)
     items = list(CROPS) + list(ANIMAL_PRODUCTS) + list(PRODUCTS)
-    market = {it: market_price(it) for it in items}
+    # v3.6: riwayat harga 24 jam (48 bucket 30 menit, deterministik)
+    market = {}
+    _now = now_ts()
+    for it in items:
+        mp = market_price(it)
+        hist = [market_price(it, _now - k * 1800)["price"]
+                for k in range(47, -1, -1)]
+        mp["history"] = hist
+        mp["day_high"] = max(hist)
+        mp["day_low"] = min(hist)
+        market[it] = mp
     # v2: bangunan & job produksi pemain
     buildings = {r["kind"]: {"level": r["level"]}
                  for r in conn.execute(
@@ -1207,6 +1419,9 @@ def build_state(conn: sqlite3.Connection, user: dict) -> dict:
         "inventory": inventory,
         "seeds": seeds,
         "missions": missions,
+        # v3.6: Misi Pemula + saklar notifikasi panen
+        "quests": beginner_quests_state(conn, uid, row),
+        "notify_enabled": notify_enabled(conn, uid),
         "achievements": ach,
         "weather": w,
         "event": ev,
@@ -1311,6 +1526,7 @@ def do_action(conn: sqlite3.Connection, user: dict, body: dict) -> dict:
             " created_at) VALUES (?, ?, ?, ?, ?)",
             (uid, kind, now_ts(), now_ts(), now_ts()))
         conn.commit()
+        bump_quest(conn, uid, "hewan1", 1)  # v3.6
         return {"ok": True, "state": build_state(conn, user),
                 "message": f"{ANIMALS[kind][1]} {ANIMALS[kind][0]} dibeli!"}
 
@@ -1382,6 +1598,7 @@ def do_action(conn: sqlite3.Connection, user: dict, body: dict) -> dict:
                      (json.dumps(inv), total, qty, uid))
         conn.commit()
         bump_mission(conn, uid, "jual", qty)
+        bump_quest(conn, uid, "jual1", 1)  # v3.6
         bump_season(conn, uid, 1)  # v2: jual = +1 poin musim
         return {"ok": True, "state": build_state(conn, user),
                 "message": f"Terjual {qty}x {item} — +{total:,} Koin! 🪙"}
@@ -1470,6 +1687,38 @@ def do_action(conn: sqlite3.Connection, user: dict, body: dict) -> dict:
         conn.commit()
         return {"ok": True, "state": build_state(conn, user),
                 "message": f"Misi selesai! +{m['reward']} Koin, +30 XP! ✅"}
+
+    # ==================== v3.6: Misi Pemula + notifikasi ====================
+    if action == "claim_quest":
+        qid = str(body.get("quest_id", ""))
+        quests = beginner_quests_state(conn, uid, row)
+        q = next((x for x in quests if x["id"] == qid), None)
+        if not q or not q["done"] or q["claimed"]:
+            return {"error": "quest_not_ready"}
+        conn.execute(
+            "INSERT INTO beginner_quests (user_id, quest_id, progress, claimed)"
+            " VALUES (?, ?, ?, 1)"
+            " ON CONFLICT(user_id, quest_id) DO UPDATE SET claimed = 1",
+            (uid, qid, q["target"]))
+        add_xp_coins(conn, uid, xp=15, coins=q["reward_coins"],
+                     gems=q["reward_gems"])
+        conn.commit()
+        return {"ok": True, "state": build_state(conn, user),
+                "message": f"Misi Pemula selesai! +{q['reward_coins']} Koin"
+                           + (f", +{q['reward_gems']} 💎" if q["reward_gems"] else "")
+                           + " 🎉"}
+
+    if action == "set_notify":
+        enabled = 1 if body.get("enabled") else 0
+        conn.execute(
+            "INSERT INTO notify_state (user_id, enabled, blocked) VALUES (?, ?, 0)"
+            " ON CONFLICT(user_id) DO UPDATE SET enabled = excluded.enabled,"
+            " blocked = 0",
+            (uid, enabled))
+        conn.commit()
+        return {"ok": True, "state": build_state(conn, user),
+                "message": "🔔 Notifikasi panen diaktifkan!" if enabled
+                           else "🔕 Notifikasi panen dimatikan."}
 
     # ==================== v2: bangunan produksi ====================
     if action == "buy_building":
@@ -1828,6 +2077,7 @@ def _energy_action(conn, user, row, action, body) -> dict:
             (crop, now, uid, idx))
         conn.commit()
         bump_mission(conn, uid, "tanam", 1)
+        bump_quest(conn, uid, "tanam1", 1)  # v3.6
         return {"ok": True, "state": build_state(conn, user),
                 "message": f"{CROPS[crop][1]} {CROPS[crop][0]} ditanam!"}
 
@@ -1843,6 +2093,7 @@ def _energy_action(conn, user, row, action, body) -> dict:
                      " WHERE user_id = ? AND idx = ?", (uid, idx))
         conn.commit()
         bump_mission(conn, uid, "siram", 1)
+        bump_quest(conn, uid, "siram1", 1)  # v3.6
         return {"ok": True, "state": build_state(conn, user),
                 "message": "💧 Disiram! Tumbuh 25% lebih cepat."}
 
@@ -1916,6 +2167,7 @@ def _energy_action(conn, user, row, action, body) -> dict:
         # dan bonus guild +5% XP ikut jalan; Permata legendaris juga di sini.
         add_xp_coins(conn, uid, xp=xp, gems=1 if legendary else 0)
         bump_mission(conn, uid, "panen", 1)
+        bump_quest(conn, uid, "panen1", 1)  # v3.6
         bump_season(conn, uid, 1)  # v2: panen = +1 poin musim
         return {"ok": True, "state": build_state(conn, user),
                 "message": f"Panen {qty}x {emoji} {name}! +{xp} XP 🧺"
@@ -1928,9 +2180,13 @@ def _energy_action(conn, user, row, action, body) -> dict:
                      (uid, idx))
         conn.commit()
         bump_mission(conn, uid, "hama", 1)
-        add_xp_coins(conn, uid, xp=5)
+        # v3.6: hama kadang menjatuhkan koin bonus saat diusir
+        bonus = random.randint(20, 80) if random.random() < 0.25 else 0
+        add_xp_coins(conn, uid, xp=5, coins=bonus)
+        msg = "🐛 Hama diusir! +5 XP" + (
+            f" Tikus menjatuhkan {bonus} Koin! 🪙" if bonus else "")
         return {"ok": True, "state": build_state(conn, user),
-                "message": "🐛 Hama diusir! +5 XP"}
+                "message": msg, "pest_bonus": bonus}
 
     if action == "feed_animal":
         aid = int(body.get("animal_id", 0) or 0)
@@ -3502,6 +3758,7 @@ async def stars_successful_payment(update: Update,
 def main() -> None:
     db().close()
     threading.Thread(target=serve_api, daemon=True).start()
+    threading.Thread(target=notify_loop, daemon=True).start()  # v3.6
     if not BOT_TOKEN:
         logger.warning("BOT_TOKEN kosong — hanya API HTTP yang jalan"
                        " (mode test lokal). Isi BOT_TOKEN untuk bot Telegram.")
