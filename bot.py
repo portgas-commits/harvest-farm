@@ -385,6 +385,21 @@ def market_price(item: str, ts: int | None = None) -> dict:
     return {"price": price, "base": base, "trend": trend, "change_pct": change}
 
 
+def seed_price(crop: str, ts: int | None = None) -> dict:
+    """v3.6.1: harga benih naik-turun +/-30% tiap 30 menit (deterministik,
+    garam hash berbeda dari harga jual supaya geraknya mandiri)."""
+    ts = ts if ts is not None else now_ts()
+    bucket = ts // 1800
+    base = CROPS[crop][2] if crop in CROPS else 0
+    if base <= 0:
+        return {"price": 0, "base": 0, "trend": "stabil", "change_pct": 0}
+    h = int(hashlib.sha256(f"seed:{bucket}:{crop}".encode()).hexdigest()[:8], 16)
+    change = (h % 61) - 30  # -30..+30
+    price = max(1, round(base * (100 + change) / 100))
+    trend = "naik" if change >= 5 else ("turun" if change <= -5 else "stabil")
+    return {"price": price, "base": base, "trend": trend, "change_pct": change}
+
+
 def xp_for_level(level: int) -> int:
     """Total XP kumulatif untuk mencapai level L (v2, maks Level 100).
 
@@ -1304,6 +1319,18 @@ def build_state(conn: sqlite3.Connection, user: dict) -> dict:
         mp["day_high"] = max(hist)
         mp["day_low"] = min(hist)
         market[it] = mp
+    # v3.6.1: harga benih fluktuatif + riwayat 24 jam untuk Toko Benih
+    seed_prices = {}
+    for it in CROPS:
+        if CROPS[it][2] <= 0:
+            continue  # Melon Emas tidak dijual
+        sp = seed_price(it)
+        hist = [seed_price(it, _now - k * 1800)["price"]
+                for k in range(47, -1, -1)]
+        sp["history"] = hist
+        sp["day_high"] = max(hist)
+        sp["day_low"] = min(hist)
+        seed_prices[it] = sp
     # v2: bangunan & job produksi pemain
     buildings = {r["kind"]: {"level": r["level"]}
                  for r in conn.execute(
@@ -1426,6 +1453,7 @@ def build_state(conn: sqlite3.Connection, user: dict) -> dict:
         "weather": w,
         "event": ev,
         "market": market,
+        "seed_prices": seed_prices,
         "listings": [{
             "id": r["id"], "seller_id": r["seller_id"],
             "seller_name": r["seller_name"] or "Petani",
@@ -1499,7 +1527,7 @@ def do_action(conn: sqlite3.Connection, user: dict, body: dict) -> dict:
             return {"error": "not_for_sale"}
         if level_from_xp(int(row["xp"])) < CROP_UNLOCK.get(crop, 1):
             return {"error": "level_locked"}
-        cost = CROPS[crop][2] * qty
+        cost = seed_price(crop)["price"] * qty  # v3.6.1: harga benih fluktuatif
         if row["coins"] < cost:
             return {"error": "insufficient_coins"}
         seeds = _json_loads(row["seeds"], {})
