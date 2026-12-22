@@ -138,6 +138,15 @@ nav button.active .ic{background:linear-gradient(180deg,#d3f9d8,#b2f2bb);transfo
 /* ============ v3.8: Tab Jelajah & kandang — karakter 3D (Three.js) ============ */
 .scene3d{position:absolute;inset:0}
 .npc-scene{height:175px;margin-bottom:12px}
+/* v3.10: mode ketuk tanam */
+.tap-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0;padding:9px 10px;border:2px dashed #b7d8a8;border-radius:14px;background:rgba(120,200,90,.08)}
+.tap-bar.off{opacity:.75;border-color:#cfd8dc;background:transparent}
+.tap-toggle{flex:0 0 auto}
+.tap-chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.tap-chip{display:flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;border:2px solid #d7e8cf;background:var(--card,#fff);cursor:pointer;font-size:15px;font-weight:700;user-select:none}
+.tap-chip.sel{border-color:#43a047;background:#e8f7e3;box-shadow:0 2px 8px rgba(67,160,71,.35)}
+.tap-chip .cnt{font-size:12px;opacity:.75;font-weight:600}
+.tap-hint{flex:1 1 100%;font-size:12.5px;opacity:.8}
 .scene3d canvas{display:block;width:100%;height:100%}
 .scene3d .scene3d-fallback{display:flex;align-items:center;justify-content:center;height:100%;font-size:54px;letter-spacing:8px}
 .gather-scene{position:relative;height:215px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#aee3ff 0%,#d8f3ff 52%,#b9e7a8 53%,#8fd07a 100%);box-shadow:inset 0 0 0 2px rgba(47,158,68,.18);margin-bottom:12px}
@@ -391,6 +400,7 @@ header.collapsed #header-body{max-height:0;opacity:0}
         <span class="muted" id="farm3d-hint" data-i18n="farm3d_hint">Seret untuk memutar • Cubit/scroll untuk zoom • Ketuk petak untuk menanam/panen</span>
       </div>
       <div id="farm3d-wrap" hidden><div id="farm3d"></div></div>
+      <div class="tap-bar" id="tap-bar"><button class="btn small tap-toggle" id="btn-tap-mode">👆 Mode Ketuk: ON</button><div class="tap-chips" id="tap-chips"></div><span class="tap-hint" id="tap-hint"></span></div>
       <div id="grid" class="grid g3"><div class="loader"><span class="spin">🌱</span><br><span data-i18n="loading_garden">Memuat kebun…</span></div></div>
       <div class="row" style="margin-top:12px">
         <button class="btn gold" id="btn-add-plots" style="flex:1" data-i18n="btn_add_plots">🌱 Tambah Petak (⭐)</button>
@@ -706,7 +716,7 @@ var LANGS = {
 id:{
 tagline:'Tanam • Panen • Jual • Tukar jadi DOGE 🐶',btn_guide:'❓ Panduan',lang_pick:'🌐 Bahasa',
 hud_coins:'Koin Panen',hud_gems:'Permata',hud_energy:'Energi',hud_regen:'regen 1 / 2 mnt',hud_season:'Musim',hud_skill_note:'Skill Tree (tab Misi)',hud_tourney:'Turnamen Mingguan',
-nav_kebun:'Kebun',nav_hewan:'Hewan',nav_produksi:'Produksi',nav_pasar:'Pasar',nav_guild:'Guild',nav_misi:'Misi',nav_dompet:'Dompet',nav_peringkat:'Peringkat',nav_referral:'Referral',nav_jelajah:'Jelajah',bubble_both:'Kolam & tambang siap! Mau mancing atau menambang? 🎣⛏️',bubble_fish:'Kolamnya siap! Ayo mancing 🎣',bubble_mine:'Tambangnya siap! Ayo menambang ⛏️',bubble_wait:'Istirahat dulu… tunggu cooldown selesai 😴',pen_empty:'Kandang masih kosong — beli hewan pertamamu di bawah! 🐔',pen_ready:'Ada hasil siap diambil! Ketuk hewannya ✨',pen_hungry:'Ada yang lapar, beri pakan ya 🌾',pen_happy:'Semua hewan kenyang & bahagia ❤️',npc_kebun:'Siram tanamanmu biar cepat tumbuh! 💧',npc_produksi:'Olah hasil panen jadi produk mahal! 🏭',npc_pasar:'Benih segar hari ini, harga bersahabat! 🏪',npc_guild:'Bersama guild, panen makin seru! 🤝',npc_misi:'Ada misi menantimu, petani! 🎯',npc_dompet:'Koinmu aman di sini 🪙',npc_peringkat:'Siapa petani terhebat musim ini? 🏆',npc_referral:'Ajak teman, dapat hadiah! 🎁',
+nav_kebun:'Kebun',nav_hewan:'Hewan',nav_produksi:'Produksi',nav_pasar:'Pasar',nav_guild:'Guild',nav_misi:'Misi',nav_dompet:'Dompet',nav_peringkat:'Peringkat',nav_referral:'Referral',nav_jelajah:'Jelajah',bubble_both:'Kolam & tambang siap! Mau mancing atau menambang? 🎣⛏️',bubble_fish:'Kolamnya siap! Ayo mancing 🎣',bubble_mine:'Tambangnya siap! Ayo menambang ⛏️',bubble_wait:'Istirahat dulu… tunggu cooldown selesai 😴',pen_empty:'Kandang masih kosong — beli hewan pertamamu di bawah! 🐔',pen_ready:'Ada hasil siap diambil! Ketuk hewannya ✨',pen_hungry:'Ada yang lapar, beri pakan ya 🌾',pen_happy:'Semua hewan kenyang & bahagia ❤️',npc_kebun:'Siram tanamanmu biar cepat tumbuh! 💧',npc_produksi:'Olah hasil panen jadi produk mahal! 🏭',npc_pasar:'Benih segar hari ini, harga bersahabat! 🏪',npc_guild:'Bersama guild, panen makin seru! 🤝',npc_misi:'Ada misi menantimu, petani! 🎯',npc_dompet:'Koinmu aman di sini 🪙',npc_peringkat:'Siapa petani terhebat musim ini? 🏆',npc_referral:'Ajak teman, dapat hadiah! 🎁',tap_mode_t:'👆 Mode Ketuk',tap_hint_on:'Pilih benih, lalu ketuk-ketuk petak kosong untuk menanam langsung 🌱',tap_hint_off:'Mode ketuk mati — ketuk petak kosong untuk memilih benih seperti biasa.',tap_pick:'Pilih benih dulu di bar Mode Ketuk 👆',tap_no_seed:'Benih habis — beli dulu di tab Pasar 🏪',
 intro_what_t:'🌱 Apa itu Harvest Farm?',
 intro_what_x:'Game bertani di Telegram: mulai dari kebun kecil, tanam benih, rawat tanaman, pelihara hewan, olah hasil panen jadi produk, lalu jual di pasar. Kumpulkan <b>Koin Panen 🪙</b> dan <b>Permata Panen 💎</b> — Koin bisa kamu tukar jadi <b>DOGE</b> lewat FaucetPay. Makin rajin main, makin besar kebunmu!',
 intro_how_t:'🎮 Cara Main',
@@ -849,7 +859,7 @@ confirm_leave:'Yakin keluar dari guild?'
 en:{
 tagline:'Plant • Harvest • Sell • Trade for DOGE 🐶',btn_guide:'❓ Guide',lang_pick:'🌐 Language',
 hud_coins:'Harvest Coins',hud_gems:'Gems',hud_energy:'Energy',hud_regen:'regen 1 / 2 min',hud_season:'Season',hud_skill_note:'Skill Tree (Quests tab)',hud_tourney:'Weekly Tournament',
-nav_kebun:'Farm',nav_hewan:'Animals',nav_produksi:'Factory',nav_pasar:'Market',nav_guild:'Guild',nav_misi:'Quests',nav_dompet:'Wallet',nav_peringkat:'Ranking',nav_referral:'Referral',nav_jelajah:'Explore',bubble_both:'Pond & mine are ready! Fishing or mining? 🎣⛏️',bubble_fish:'The pond is ready! Let\'s fish 🎣',bubble_mine:'The mine is ready! Let\'s dig ⛏️',bubble_wait:'Resting… wait for the cooldown 😴',pen_empty:'The pen is empty — buy your first animal below! 🐔',pen_ready:'Produce is ready! Tap the animal ✨',pen_hungry:'Someone is hungry, please feed them 🌾',pen_happy:'All animals are fed & happy ❤️',npc_kebun:'Water your crops so they grow fast! 💧',npc_produksi:'Turn harvests into pricey products! 🏭',npc_pasar:'Fresh seeds today, friendly prices! 🏪',npc_guild:'Harvesting is better with a guild! 🤝',npc_misi:'Quests are waiting for you, farmer! 🎯',npc_dompet:'Your coins are safe here 🪙',npc_peringkat:'Who is the greatest farmer this season? 🏆',npc_referral:'Invite friends, earn rewards! 🎁',
+nav_kebun:'Farm',nav_hewan:'Animals',nav_produksi:'Factory',nav_pasar:'Market',nav_guild:'Guild',nav_misi:'Quests',nav_dompet:'Wallet',nav_peringkat:'Ranking',nav_referral:'Referral',nav_jelajah:'Explore',bubble_both:'Pond & mine are ready! Fishing or mining? 🎣⛏️',bubble_fish:'The pond is ready! Let\'s fish 🎣',bubble_mine:'The mine is ready! Let\'s dig ⛏️',bubble_wait:'Resting… wait for the cooldown 😴',pen_empty:'The pen is empty — buy your first animal below! 🐔',pen_ready:'Produce is ready! Tap the animal ✨',pen_hungry:'Someone is hungry, please feed them 🌾',pen_happy:'All animals are fed & happy ❤️',npc_kebun:'Water your crops so they grow fast! 💧',npc_produksi:'Turn harvests into pricey products! 🏭',npc_pasar:'Fresh seeds today, friendly prices! 🏪',npc_guild:'Harvesting is better with a guild! 🤝',npc_misi:'Quests are waiting for you, farmer! 🎯',npc_dompet:'Your coins are safe here 🪙',npc_peringkat:'Who is the greatest farmer this season? 🏆',npc_referral:'Invite friends, earn rewards! 🎁',tap_mode_t:'👆 Tap Mode',tap_hint_on:'Pick a seed, then tap-tap empty plots to plant instantly 🌱',tap_hint_off:'Tap mode off — tap an empty plot to choose a seed the usual way.',tap_pick:'Pick a seed in the Tap Mode bar first 👆',tap_no_seed:'Out of seeds — buy more in the Market tab 🏪',
 intro_what_t:'🌱 What is Harvest Farm?',
 intro_what_x:'A farming game on Telegram: start with a small garden, plant seeds, care for crops, raise animals, turn your harvest into products, then sell them at the market. Collect <b>Harvest Coins 🪙</b> and <b>Harvest Gems 💎</b> — Coins can be exchanged for <b>DOGE</b> via FaucetPay. The more you play, the bigger your farm grows!',
 intro_how_t:'🎮 How to Play',
@@ -992,7 +1002,7 @@ confirm_leave:'Are you sure you want to leave the guild?'
 ru:{
 tagline:'Сажай • Собирай • Продавай • Меняй на DOGE 🐶',btn_guide:'❓ Гайд',lang_pick:'🌐 Язык',
 hud_coins:'Монеты',hud_gems:'Кристаллы',hud_energy:'Энергия',hud_regen:'1 / 2 мин',hud_season:'Сезон',hud_skill_note:'Дерево навыков (вкладка «Задания»)',hud_tourney:'Еженедельный турнир',
-nav_kebun:'Ферма',nav_hewan:'Животные',nav_produksi:'Завод',nav_pasar:'Рынок',nav_guild:'Гильдия',nav_misi:'Задания',nav_dompet:'Кошелёк',nav_peringkat:'Рейтинг',nav_referral:'Рефералка',nav_jelajah:'Поход',bubble_both:'Пруд и шахта готовы! Рыбалка или добыча? 🎣⛏️',bubble_fish:'Пруд готов! Пошли рыбачить 🎣',bubble_mine:'Шахта готова! Пошли копать ⛏️',bubble_wait:'Отдыхаем… ждём перезарядку 😴',pen_empty:'Загон пуст — купи первое животное ниже! 🐔',pen_ready:'Продукция готова! Нажми на животное ✨',pen_hungry:'Кто-то голоден, покорми 🌾',pen_happy:'Все животные сыты и счастливы ❤️',npc_kebun:'Поливай посевы, чтобы росли быстрее! 💧',npc_produksi:'Превращай урожай в дорогие продукты! 🏭',npc_pasar:'Свежие семена сегодня, цены дружелюбные! 🏪',npc_guild:'С гильдией урожай веселее! 🤝',npc_misi:'Задания ждут тебя, фермер! 🎯',npc_dompet:'Твои монеты здесь в безопасности 🪙',npc_peringkat:'Кто лучший фермер сезона? 🏆',npc_referral:'Приглашай друзей, получай награды! 🎁',
+nav_kebun:'Ферма',nav_hewan:'Животные',nav_produksi:'Завод',nav_pasar:'Рынок',nav_guild:'Гильдия',nav_misi:'Задания',nav_dompet:'Кошелёк',nav_peringkat:'Рейтинг',nav_referral:'Рефералка',nav_jelajah:'Поход',bubble_both:'Пруд и шахта готовы! Рыбалка или добыча? 🎣⛏️',bubble_fish:'Пруд готов! Пошли рыбачить 🎣',bubble_mine:'Шахта готова! Пошли копать ⛏️',bubble_wait:'Отдыхаем… ждём перезарядку 😴',pen_empty:'Загон пуст — купи первое животное ниже! 🐔',pen_ready:'Продукция готова! Нажми на животное ✨',pen_hungry:'Кто-то голоден, покорми 🌾',pen_happy:'Все животные сыты и счастливы ❤️',npc_kebun:'Поливай посевы, чтобы росли быстрее! 💧',npc_produksi:'Превращай урожай в дорогие продукты! 🏭',npc_pasar:'Свежие семена сегодня, цены дружелюбные! 🏪',npc_guild:'С гильдией урожай веселее! 🤝',npc_misi:'Задания ждут тебя, фермер! 🎯',npc_dompet:'Твои монеты здесь в безопасности 🪙',npc_peringkat:'Кто лучший фермер сезона? 🏆',npc_referral:'Приглашай друзей, получай награды! 🎁',tap_mode_t:'👆 Режим касаний',tap_hint_on:'Выбери семена и нажимай на пустые грядки, чтобы сажать сразу 🌱',tap_hint_off:'Режим касаний выключен — нажми на пустую грядку, чтобы выбрать семена как обычно.',tap_pick:'Сначала выбери семена в панели режима 👆',tap_no_seed:'Семена закончились — купи на вкладке Рынок 🏪',
 intro_what_t:'🌱 Что такое Harvest Farm?',
 intro_what_x:'Игра-ферма в Telegram: начни с маленького огорода, сажай семена, ухаживай за растениями, разводи животных, перерабатывай урожай в товары и продавай их на рынке. Собирай <b>Монеты 🪙</b> и <b>Кристаллы урожая 💎</b> — монеты можно обменять на <b>DOGE</b> через FaucetPay. Чем чаще играешь, тем больше твоя ферма!',
 intro_how_t:'🎮 Как играть',
@@ -1133,7 +1143,7 @@ confirm_leave:'Точно покинуть гильдию?'
 es:{
 tagline:'Planta • Cosecha • Vende • Cambia por DOGE 🐶',btn_guide:'❓ Guía',lang_pick:'🌐 Idioma',
 hud_coins:'Monedas',hud_gems:'Gemas',hud_energy:'Energía',hud_regen:'regen 1 / 2 min',hud_season:'Temporada',hud_skill_note:'Habilidades (pestaña Misiones)',hud_tourney:'Torneo Semanal',
-nav_kebun:'Granja',nav_hewan:'Animales',nav_produksi:'Fábrica',nav_pasar:'Mercado',nav_guild:'Gremio',nav_misi:'Misiones',nav_dompet:'Billetera',nav_peringkat:'Ranking',nav_referral:'Referidos',nav_jelajah:'Explorar',bubble_both:'¡Estanque y mina listos! ¿Pescar o minar? 🎣⛏️',bubble_fish:'¡El estanque está listo! A pescar 🎣',bubble_mine:'¡La mina está lista! A excavar ⛏️',bubble_wait:'Descansando… espera el enfriamiento 😴',pen_empty:'¡El corral está vacío — compra tu primer animal abajo! 🐔',pen_ready:'¡Producto listo! Toca el animal ✨',pen_hungry:'Alguien tiene hambre, dale comida 🌾',pen_happy:'Todos los animales están alimentados y felices ❤️',npc_kebun:'¡Riega tus cultivos para que crezcan rápido! 💧',npc_produksi:'¡Convierte la cosecha en productos caros! 🏭',npc_pasar:'¡Semillas frescas hoy, precios amables! 🏪',npc_guild:'¡Cosechar con gremio es mejor! 🤝',npc_misi:'¡Las misiones te esperan, granjero! 🎯',npc_dompet:'Tus monedas están seguras aquí 🪙',npc_peringkat:'¿Quién es el mejor granjero de la temporada? 🏆',npc_referral:'¡Invita amigos y gana premios! 🎁',
+nav_kebun:'Granja',nav_hewan:'Animales',nav_produksi:'Fábrica',nav_pasar:'Mercado',nav_guild:'Gremio',nav_misi:'Misiones',nav_dompet:'Billetera',nav_peringkat:'Ranking',nav_referral:'Referidos',nav_jelajah:'Explorar',bubble_both:'¡Estanque y mina listos! ¿Pescar o minar? 🎣⛏️',bubble_fish:'¡El estanque está listo! A pescar 🎣',bubble_mine:'¡La mina está lista! A excavar ⛏️',bubble_wait:'Descansando… espera el enfriamiento 😴',pen_empty:'¡El corral está vacío — compra tu primer animal abajo! 🐔',pen_ready:'¡Producto listo! Toca el animal ✨',pen_hungry:'Alguien tiene hambre, dale comida 🌾',pen_happy:'Todos los animales están alimentados y felices ❤️',npc_kebun:'¡Riega tus cultivos para que crezcan rápido! 💧',npc_produksi:'¡Convierte la cosecha en productos caros! 🏭',npc_pasar:'¡Semillas frescas hoy, precios amables! 🏪',npc_guild:'¡Cosechar con gremio es mejor! 🤝',npc_misi:'¡Las misiones te esperan, granjero! 🎯',npc_dompet:'Tus monedas están seguras aquí 🪙',npc_peringkat:'¿Quién es el mejor granjero de la temporada? 🏆',npc_referral:'¡Invita amigos y gana premios! 🎁',tap_mode_t:'👆 Modo Toque',tap_hint_on:'Elige una semilla y toca las parcelas vacías para plantar al instante 🌱',tap_hint_off:'Modo toque apagado — toca una parcela vacía para elegir semilla como siempre.',tap_pick:'Primero elige una semilla en la barra 👆',tap_no_seed:'Sin semillas — compra en la pestaña Mercado 🏪',
 intro_what_t:'🌱 ¿Qué es Harvest Farm?',
 intro_what_x:'Un juego de granja en Telegram: empieza con un huerto pequeño, planta semillas, cuida los cultivos, cría animales, convierte tu cosecha en productos y véndelos en el mercado. Gana <b>Monedas 🪙</b> y <b>Gemas de Cosecha 💎</b> — las monedas se pueden cambiar por <b>DOGE</b> con FaucetPay. ¡Cuanto más juegues, más grande será tu granja!',
 intro_how_t:'🎮 Cómo jugar',
@@ -1274,7 +1284,7 @@ confirm_leave:'¿Seguro que quieres salir del gremio?'
 pt:{
 tagline:'Plante • Colha • Venda • Troque por DOGE 🐶',btn_guide:'❓ Guia',lang_pick:'🌐 Idioma',
 hud_coins:'Moedas',hud_gems:'Gemas',hud_energy:'Energia',hud_regen:'regen 1 / 2 min',hud_season:'Temporada',hud_skill_note:'Habilidades (aba Missões)',hud_tourney:'Torneio Semanal',
-nav_kebun:'Fazenda',nav_hewan:'Animais',nav_produksi:'Fábrica',nav_pasar:'Mercado',nav_guild:'Guilda',nav_misi:'Missões',nav_dompet:'Carteira',nav_peringkat:'Ranking',nav_referral:'Indicação',nav_jelajah:'Explorar',bubble_both:'Lago e mina prontos! Pescar ou minerar? 🎣⛏️',bubble_fish:'O lago está pronto! Vamos pescar 🎣',bubble_mine:'A mina está pronta! Vamos cavar ⛏️',bubble_wait:'Descansando… aguarde o tempo de espera 😴',pen_empty:'O curral está vazio — compre seu primeiro animal abaixo! 🐔',pen_ready:'Produto pronto! Toque no animal ✨',pen_hungry:'Alguém está com fome, alimente 🌾',pen_happy:'Todos os animais estão alimentados e felizes ❤️',npc_kebun:'Regue suas plantações para crescerem rápido! 💧',npc_produksi:'Transforme a colheita em produtos caros! 🏭',npc_pasar:'Sementes frescas hoje, preços amigos! 🏪',npc_guild:'Colher com guilda é melhor! 🤝',npc_misi:'As missões esperam por você, fazendeiro! 🎯',npc_dompet:'Suas moedas estão seguras aqui 🪙',npc_peringkat:'Quem é o maior fazendeiro da temporada? 🏆',npc_referral:'Convide amigos e ganhe prêmios! 🎁',
+nav_kebun:'Fazenda',nav_hewan:'Animais',nav_produksi:'Fábrica',nav_pasar:'Mercado',nav_guild:'Guilda',nav_misi:'Missões',nav_dompet:'Carteira',nav_peringkat:'Ranking',nav_referral:'Indicação',nav_jelajah:'Explorar',bubble_both:'Lago e mina prontos! Pescar ou minerar? 🎣⛏️',bubble_fish:'O lago está pronto! Vamos pescar 🎣',bubble_mine:'A mina está pronta! Vamos cavar ⛏️',bubble_wait:'Descansando… aguarde o tempo de espera 😴',pen_empty:'O curral está vazio — compre seu primeiro animal abaixo! 🐔',pen_ready:'Produto pronto! Toque no animal ✨',pen_hungry:'Alguém está com fome, alimente 🌾',pen_happy:'Todos os animais estão alimentados e felizes ❤️',npc_kebun:'Regue suas plantações para crescerem rápido! 💧',npc_produksi:'Transforme a colheita em produtos caros! 🏭',npc_pasar:'Sementes frescas hoje, preços amigos! 🏪',npc_guild:'Colher com guilda é melhor! 🤝',npc_misi:'As missões esperam por você, fazendeiro! 🎯',npc_dompet:'Suas moedas estão seguras aqui 🪙',npc_peringkat:'Quem é o maior fazendeiro da temporada? 🏆',npc_referral:'Convide amigos e ganhe prêmios! 🎁',tap_mode_t:'👆 Modo Toque',tap_hint_on:'Escolha uma semente e toque nos canteiros vazios para plantar na hora 🌱',tap_hint_off:'Modo toque desligado — toque num canteiro vazio para escolher a semente como sempre.',tap_pick:'Primeiro escolha uma semente na barra 👆',tap_no_seed:'Sem sementes — compre na aba Mercado 🏪',
 intro_what_t:'🌱 O que é Harvest Farm?',
 intro_what_x:'Um jogo de fazenda no Telegram: comece com uma horta pequena, plante sementes, cuide das plantas, crie animais, transforme sua colheita em produtos e venda no mercado. Ganhe <b>Moedas 🪙</b> e <b>Gemas da Colheita 💎</b> — as moedas podem ser trocadas por <b>DOGE</b> via FaucetPay. Quanto mais você jogar, maior fica sua fazenda!',
 intro_how_t:'🎮 Como jogar',
@@ -1771,7 +1781,7 @@ function renderEmpty(){
 /* ================= RENDER ================= */
 function renderAll(){
   if (!S) return;
-  renderHUD(); renderWeather(); renderQuests(); renderGrid(); renderAnimals(); renderMarket(); renderMissions(); renderWallet(); renderSeedPicker();
+  renderHUD(); renderWeather(); renderQuests(); renderGrid(); renderTapBar(); renderAnimals(); renderMarket(); renderMissions(); renderWallet(); renderSeedPicker();
   renderProduction(); renderGuild(); renderSeason(); renderSkills(); renderAchievementsV2(); renderReferral();
   try { renderStars(); } catch(e){}
   try { updateJoinGate(); } catch(e){ console.error('updateJoinGate gagal:', e); }
@@ -1883,11 +1893,71 @@ function spawnHarvestFloat(idx, emoji){
     setTimeout(function(){ if (s.parentNode) s.parentNode.removeChild(s); }, 1400);
   });
 }
+/* v3.10: MODE KETUK TANAM — pilih benih sekali di bar, lalu ketuk-ketuk
+   petak kosong untuk menanam langsung (tanpa buka pemilih benih tiap kali).
+   Ketuk tanaman siap = panen, ketuk tanaman tumbuh = siram (seperti biasa). */
+var tapMode = true, tapSeed = null;
+try {
+  tapMode = localStorage.getItem('hf_tap_mode') !== '0';
+  tapSeed = localStorage.getItem('hf_tap_seed') || null;
+} catch(e){}
+function saveTapPrefs(){
+  try {
+    localStorage.setItem('hf_tap_mode', tapMode ? '1' : '0');
+    if (tapSeed) localStorage.setItem('hf_tap_seed', tapSeed);
+  } catch(e){}
+}
+function renderTapBar(){
+  var bar = $('tap-bar'), chips = $('tap-chips'), btn = $('btn-tap-mode'), hint = $('tap-hint');
+  if (!bar || !chips || !btn) return;
+  bar.classList.toggle('off', !tapMode);
+  btn.textContent = t('tap_mode_t') + ': ' + (tapMode ? 'ON ✅' : 'OFF');
+  btn.className = 'btn small tap-toggle' + (tapMode ? '' : ' ghost');
+  var seeds = (S && S.seeds) || {};
+  var unlock = (S && S.config_v2 && S.config_v2.crop_unlock) || {};
+  var lvl = (S && S.user && S.user.level) || 1;
+  // benih terpilih habis stok -> pindah ke benih lain yang ada stoknya
+  if (!tapSeed || !(seeds[tapSeed] > 0)) {
+    var alt = Object.keys(CROPS).filter(function(k){ return seeds[k] > 0 && lvl >= (unlock[k] || 1); })[0];
+    if (alt) { tapSeed = alt; saveTapPrefs(); }
+  }
+  var html = '';
+  Object.keys(CROPS).forEach(function(k){
+    var n = seeds[k] || 0;
+    if (n <= 0 && k !== tapSeed) return;
+    if (lvl < (unlock[k] || 1)) return;
+    html += '<span class="tap-chip' + (tapSeed === k ? ' sel' : '') + '" data-tap-seed="' + k + '">' +
+      CROPS[k].emoji + ' ' + CROPS[k].name + ' <span class="cnt">×' + n + '</span></span>';
+  });
+  chips.innerHTML = html;
+  chips.querySelectorAll('[data-tap-seed]').forEach(function(el){
+    el.addEventListener('click', function(){
+      tapSeed = el.getAttribute('data-tap-seed');
+      tapMode = true; saveTapPrefs(); renderTapBar(); sfx('click');
+    });
+  });
+  if (hint) hint.textContent = !tapMode ? t('tap_hint_off')
+    : html ? t('tap_hint_on') : t('tap_no_seed');
+}
+(function(){
+  var btn = $('btn-tap-mode');
+  if (btn) btn.addEventListener('click', function(){
+    tapMode = !tapMode; saveTapPrefs(); renderTapBar(); sfx('click');
+  });
+})();
 function onPlotClick(idx, el){
   var p = (S.plots || []).find(function(x){ return x.idx === idx; });
   if (!p) return;
   if (p.pest) { doAction('pest', {plot: idx}, t('toast_pest'), el); return; }
-  if (!p.crop) { selectedPlot = idx; selectedCrop = null; $('seed-picker-card').style.display = 'block'; $('seed-picker-title').textContent = t('seed_pick_t', {n: idx + 1}); renderSeedPicker(); $('seed-picker-card').scrollIntoView({behavior:'smooth', block:'center'}); return; }
+  if (!p.crop) {
+    if (tapMode) {
+      var stock = (S.seeds && S.seeds[tapSeed]) || 0;
+      if (tapSeed && stock > 0) { doAction('plant', {plot: idx, crop: tapSeed}, t('toast_planted', {name: cropMeta(tapSeed).name}), el); return; }
+      toast(t('tap_pick'), true);
+      var tb = $('tap-bar'); if (tb) tb.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    selectedPlot = idx; selectedCrop = null; $('seed-picker-card').style.display = 'block'; $('seed-picker-title').textContent = t('seed_pick_t', {n: idx + 1}); renderSeedPicker(); $('seed-picker-card').scrollIntoView({behavior:'smooth', block:'center'}); return; }
   if (p.ready) {
     var cropEmoji = cropMeta(p.crop).emoji;
     doAction('harvest', {plot: idx}, t('toast_harvest'), el).then(function(ok){ if (ok) { spawnHarvestFloat(idx, cropEmoji); maybeInterstitial(); } });
