@@ -3777,7 +3777,7 @@ var Char3D = (function(){
     var ground = mesh(new THREE.CircleGeometry(17, 28), mat(0x7fc96a), 0, 0, -1);
     ground.rotation.x = -Math.PI / 2; ground.castShadow = false; ground.receiveShadow = true;
     scene.add(ground);
-    var sunBall = sph(0.85, 0xffd93d, -8.5, 6.4, -7, {e: 0xffc93d});
+    var sunBall = sph(0.8, 0xffd93d, -8.2, 5.3, -7, {e: 0xffc93d});
     sunBall.castShadow = false; scene.add(sunBall);
     var clouds = [makeCloud(-4.5, 5.6, -6), makeCloud(3.5, 6.3, -7), makeCloud(8, 5.2, -5.5)];
     clouds.forEach(function(c){ scene.add(c); });
@@ -3899,7 +3899,7 @@ var Char3D = (function(){
     if (!container) return null;
     var o = makeScene(container, 6.8, 14);
     o.scene.add(makeFence(20, -4.4));
-    o.scene.add(makeTree(-8.8, -3.2, 1.25));
+    o.scene.add(makeTree(-7.9, -3.2, 1.08));
     o.scene.add(makeTree(9.4, -3.8, 0.9));
     // tumpukan jerami
     var hay = cyl(0.85, 0.85, 1.15, 0xe8c96a, 7.6, 0.58, -2.6, 14);
