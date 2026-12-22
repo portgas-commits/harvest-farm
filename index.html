@@ -138,6 +138,7 @@ nav button.active .ic{background:linear-gradient(180deg,#d3f9d8,#b2f2bb);transfo
 /* ============ v3.8: Tab Jelajah & kandang — karakter 3D (Three.js) ============ */
 .scene3d{position:absolute;inset:0}
 .npc-scene{height:175px;margin-bottom:12px}
+.npc-scene .gs-bubble{left:10px;transform:none;max-width:60%;text-align:left;font-size:12px}
 /* v3.10: mode ketuk tanam */
 .tap-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0;padding:9px 10px;border:2px dashed #b7d8a8;border-radius:14px;background:rgba(120,200,90,.08)}
 .tap-bar.off{opacity:.75;border-color:#cfd8dc;background:transparent}
@@ -3877,7 +3878,7 @@ var Char3D = (function(){
     var ground = mesh(new THREE.CircleGeometry(17, 28), mat(0x7fc96a), 0, 0, -1);
     ground.rotation.x = -Math.PI / 2; ground.castShadow = false; ground.receiveShadow = true;
     scene.add(ground);
-    var sunBall = sph(0.8, 0xffd93d, -8.2, 5.3, -7, {e: 0xffc93d});
+    var sunBall = sph(0.75, 0xffd93d, -8.2, 4.7, -7, {e: 0xffc93d});
     sunBall.castShadow = false; scene.add(sunBall);
     var clouds = [makeCloud(-4.5, 5.6, -6), makeCloud(3.5, 6.3, -7), makeCloud(8, 5.2, -5.5)];
     clouds.forEach(function(c){ scene.add(c); });
@@ -4275,7 +4276,7 @@ var Char3D = (function(){
       o.scene.add(crate(3.9, 1.6, 0xff922b));
       o.scene.add(coinStack(5.6, 1.8, 5));
       var merchant = makePerson({shirt: 0x9775fa, pants: 0x5f3dc4, hat: 'bandana', hatColor: 0xe03131, apron: 0xfff3bf});
-      merchant.g.position.set(2.6, 0, -1.9); merchant.g.scale.setScalar(0.92);
+      merchant.g.position.set(6.3, 0, 1.5); merchant.g.rotation.y = -0.4; merchant.g.scale.setScalar(0.92);
       o.scene.add(merchant.g);
       var buyer = makePerson({shirt: 0x20c997, pants: 0x0b7285, hat: 'cap', hatColor: 0xffb020, skin: 0xc68863});
       buyer.g.position.set(-3.4, 0, 2.0); buyer.g.rotation.y = 0.7; buyer.g.scale.setScalar(0.88);
@@ -4384,12 +4385,12 @@ var Char3D = (function(){
       o.scene.add(makeTree(8.8, -3.6, 0.95));
       // podium
       var podium = new THREE.Group(); podium.position.set(0.4, 0, 0.6);
-      podium.add(box(1.9, 1.5, 1.9, 0xffd93d, 0, 0.75, 0));
-      podium.add(box(1.7, 1.0, 1.7, 0xced4da, -2.0, 0.5, 0));
-      podium.add(box(1.7, 0.65, 1.7, 0xe6a57e, 2.0, 0.33, 0));
+      podium.add(box(1.9, 1.05, 1.9, 0xffd93d, 0, 0.53, 0));
+      podium.add(box(1.7, 0.72, 1.7, 0xced4da, -2.0, 0.36, 0));
+      podium.add(box(1.7, 0.48, 1.7, 0xe6a57e, 2.0, 0.24, 0));
       o.scene.add(podium);
       var champ = makeFarmer();
-      champ.g.position.set(0.4, 1.5, 0.6); champ.g.scale.setScalar(0.92);
+      champ.g.position.set(0.4, 1.05, 0.6); champ.g.scale.setScalar(0.92);
       // trofi di tangan kiri terangkat
       var trophy = new THREE.Group(); trophy.position.set(0, -0.95, 0.15);
       trophy.add(cyl(0.42, 0.26, 0.62, 0xffd93d, 0, 0.45, 0, 14));
@@ -4408,7 +4409,7 @@ var Char3D = (function(){
         c.castShadow = false; o.scene.add(c); confetti.push(c);
       }
       return function(t, dt){
-        champ.g.position.y = 1.5 + Math.abs(Math.sin(t * 3.1)) * 0.16;
+        champ.g.position.y = 1.05 + Math.abs(Math.sin(t * 3.1)) * 0.16;
         champ.armR.rotation.z = 2.5 + Math.sin(t * 3.6) * 0.3;
         champ.head.rotation.y = Math.sin(t * 0.9) * 0.2;
         personIdle(fan, t, 1.2, 'clap');
@@ -4462,7 +4463,7 @@ var Char3D = (function(){
     var container = $('npc3d-' + tab);
     if (!container) return;
     try {
-      var o = makeScene(container, 5.7, 12.6);
+      var o = makeScene(container, 5.1, 11.0);
       o.update = NPC_BUILDERS[tab](o);
       npcScenes[tab] = o;
     } catch(e) { console.error('Char3D NPC ' + tab + ' gagal:', e); }
