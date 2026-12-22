@@ -102,7 +102,9 @@ AD_ENERGY_BONUS = 20
 
 # Anti-cheat kasar
 MAX_COINS_DELTA_PER_ACTION = 50_000
-MIN_ACTION_INTERVAL_SECS = 5
+# v3.7.2: 5 dtk membuat panen beruntun selalu kena "Terlalu cepat".
+# 0,3 dtk cukup sebagai lantai anti-bot; ketukan manusia (~2-3x/dtk) lolos.
+MIN_ACTION_INTERVAL_SECS = 0.3
 MAX_SELL_QTY = 10_000
 
 START_COINS = 500

@@ -61,8 +61,10 @@ header p{margin:3px 0 0;font-size:12px;opacity:.92}
 .btn.ghost:active{box-shadow:0 1px 0 #cfe8cf}
 .btn.small{padding:8px 11px;min-height:39px;font-size:13px;border-radius:12px}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-body.action-busy .wrap button{opacity:.55}
-body.action-busy .wrap button,body.action-busy .wrap .plot{pointer-events:none}
+/* v3.7.2: hanya petak yang aksinya sedang antre yang ditandai —
+   petak lain tetap bisa diketuk (antre di klien, tanpa peringatan). */
+.plot.pending{opacity:.55;filter:saturate(.6)}
+.plot.pending::after{content:'⏳';position:absolute;top:4px;right:6px;font-size:13px}
 .btn.block{width:100%}
 input,select{width:100%;padding:11px 12px;border:1.5px solid #c8e6c9;border-radius:13px;font-size:15px;background:#fff;margin:4px 0 8px}
 input:focus,select:focus{outline:2px solid rgba(105,219,124,.5);border-color:var(--leaf2)}
@@ -1650,14 +1652,14 @@ async function loadState(showLoading){
 /* Sync ringan (tanpa render ulang penuh): cukup ambil state lalu update
    HUD saja. Dipakai interval 15 detik saat pemain sedang berinteraksi,
    supaya ketukan/scroll tidak hilang karena DOM dibangun ulang. */
-/* Kunci GLOBAL anti ketuk-ganda: selama satu request aksi (doAction) masih
-   berjalan, SEMUA ketukan aksi lain ditahan di klien. Kunci per aksi+parameter
-   saja tidak cukup — mengetuk tombol BERBEDA dengan cepat (mis. +1 Cabai
-   lalu +1 Jagung) tetap mengirim dua request dalam 5 detik dan server
-   menolak yang kedua dengan rate_limited → toast merah "Terlalu cepat".
-   Kunci ini dilepas di finally, jadi tidak ada tombol yang terkunci selamanya. */
-var actionBusy = false;
-var actionBusyToastAt = 0; // throttle toast netral (maks 1x/detik)
+/* v3.7.2: ANTREAN aksi (pengganti kunci global lama). Ketukan cepat
+   beruntun (mis. panen banyak petak) tidak lagi ditolak dengan peringatan
+   "Tunggu sebentar"/"Terlalu cepat" — aksi masuk antrean dan dikirim satu
+   per satu berurutan. Petak yang aksinya sedang antre ditandai .pending;
+   ketukan ulang pada petak yang sama diabaikan diam-diam (anti ketuk-ganda). */
+var actionQueue = [];
+var actionRunning = false;
+var pendingPlots = {};
 async function loadStateLight(){
   try {
     var data = await apiPost('/api/state', authBody());
@@ -1681,30 +1683,52 @@ function updateJoinGate(){
   if (!gate.hidden) { document.body.style.overflow = 'hidden'; }
   else if ($('intro') && $('intro').hidden) { document.body.style.overflow = ''; }
 }
-async function doAction(action, params, okMsg, btn){
-  if (actionBusy) {
-    // Jangan kirim request kedua — tahan di klien dengan toast NETRAL
-    // (bukan merah/error), karena ini bukan kesalahan pemain.
-    if (Date.now() - actionBusyToastAt > 1000) { actionBusyToastAt = Date.now(); toast(t('action_busy')); }
-    return false;
+function doAction(action, params, okMsg, btn){
+  var plotIdx = (params && params.plot != null) ? params.plot : null;
+  if (plotIdx != null) {
+    if (pendingPlots[plotIdx]) return Promise.resolve(false); // sudah antre: abaikan diam-diam
+    pendingPlots[plotIdx] = true;
+    var pel = document.querySelector('.plot[data-plot="' + plotIdx + '"]');
+    if (pel) pel.classList.add('pending');
   }
+  return new Promise(function(resolve){
+    actionQueue.push({action:action, params:params, okMsg:okMsg, btn:btn, plotIdx:plotIdx, resolve:resolve});
+    runActionQueue();
+  });
+}
+async function runActionQueue(){
+  if (actionRunning) return;
+  var job = actionQueue.shift();
+  if (!job) return;
+  actionRunning = true;
   // Tombol yang diklik: dari argumen, atau tombol yang sedang fokus.
-  var btnEl = btn || (document.activeElement && document.activeElement.tagName === 'BUTTON' ? document.activeElement : null);
-  actionBusy = true;
-  document.body.classList.add('action-busy');
-  if (btnEl) btnEl.disabled = true;
+  var btnEl = job.btn || (document.activeElement && document.activeElement.tagName === 'BUTTON' ? document.activeElement : null);
+  if (btnEl && btnEl.tagName === 'BUTTON') btnEl.disabled = true;
+  var ok = false;
   try {
     var prevLevel = (S && S.user && S.user.level) || 1;
-    var data = await apiPost('/api/action', authBody(Object.assign({action:action}, params || {})));
+    var data = await apiPost('/api/action', authBody(Object.assign({action:job.action}, job.params || {})));
     if (data && data.state) { S = data.state; saveState(); renderAll(); }
-    sfxForAction(action);
-    if (action === 'pest' && data && data.pest_bonus) toast(t('toast_pest_bonus', {n: fmt(data.pest_bonus)}));
-    else toast(okMsg || (data && data.message) || t('success_default'));
+    sfxForAction(job.action);
+    // Toast sukses hanya untuk aksi terakhir dalam antrean — panen beruntun
+    // tidak menumpuk belasan toast. Bonus hama & error selalu ditampilkan.
+    if (job.action === 'pest' && data && data.pest_bonus) toast(t('toast_pest_bonus', {n: fmt(data.pest_bonus)}));
+    else if (!actionQueue.length) toast(job.okMsg || (data && data.message) || t('success_default'));
     var newLevel = (S && S.user && S.user.level) || prevLevel;
     if (newLevel > prevLevel) showLevelUp(prevLevel, newLevel);
-    return true;
-  } catch(e){ sfx('error'); toast(errText(e.message), true); return false; }
-  finally { actionBusy = false; document.body.classList.remove('action-busy'); if (btnEl) btnEl.disabled = false; }
+    ok = true;
+  } catch(e){ sfx('error'); toast(errText(e.message), true); }
+  finally {
+    if (btnEl && btnEl.tagName === 'BUTTON' && document.contains(btnEl)) btnEl.disabled = false;
+    if (job.plotIdx != null) {
+      delete pendingPlots[job.plotIdx];
+      var pel2 = document.querySelector('.plot[data-plot="' + job.plotIdx + '"]');
+      if (pel2) pel2.classList.remove('pending');
+    }
+    actionRunning = false;
+    job.resolve(ok);
+    runActionQueue();
+  }
 }
 function setConn(ok){
   var el = $('conn-banner');
@@ -1783,7 +1807,7 @@ function renderGrid(){
   plots.forEach(function(p){
     var idx = p.idx;
     if (!p.crop) {
-      html += '<div class="plot empty" data-plot="' + idx + '"><span class="emoji">➕</span><span class="nm">' + t('empty_plot', {n: idx+1}) + '</span><span class="tm">' + t('tap_plant') + '</span></div>';
+      html += '<div class="plot empty' + (pendingPlots[idx] ? ' pending' : '') + '" data-plot="' + idx + '"><span class="emoji">➕</span><span class="nm">' + t('empty_plot', {n: idx+1}) + '</span><span class="tm">' + t('tap_plant') + '</span></div>';
       return;
     }
     var meta = cropMeta(p.crop);
@@ -1804,7 +1828,7 @@ function renderGrid(){
     var flags = [];
     if (p.watered) flags.push('💧');
     if (p.fertilized) flags.push('🧪');
-    html += '<div class="plot ' + cls + soilCls + popCls + (p.pest ? ' pest' : '') + '" data-plot="' + idx + '">' + pestBadge +
+    html += '<div class="plot ' + cls + soilCls + popCls + (p.pest ? ' pest' : '') + (pendingPlots[idx] ? ' pending' : '') + '" data-plot="' + idx + '">' + pestBadge +
       '<span class="emoji ' + szCls + '">' + stage + ' ' + (meta.emoji||'') + '</span>' +
       '<span class="nm">' + (p.crop_name || meta.name) + ' ' + flags.join('') + '</span>' +
       '<div class="pbar"><i style="width:' + Math.round(prog*100) + '%"></i></div>' + extra + '</div>';
