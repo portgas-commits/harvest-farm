@@ -135,6 +135,34 @@ nav button{flex:1;border:0;background:none;padding:7px 2px 8px;font-size:11px;co
 nav button .ic{font-size:20px;display:block;line-height:1.15;padding:3px 0;border-radius:12px;transition:transform .15s ease}
 nav button.active{color:var(--leaf-d);font-weight:800}
 nav button.active .ic{background:linear-gradient(180deg,#d3f9d8,#b2f2bb);transform:translateY(-2px) scale(1.08);box-shadow:0 4px 10px rgba(47,158,68,.25)}
+/* ============ v3.8: Tab Jelajah — adegan mancing & tambang berkarakter ============ */
+.gather-scene{position:relative;height:215px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#aee3ff 0%,#d8f3ff 52%,#b9e7a8 53%,#8fd07a 100%);box-shadow:inset 0 0 0 2px rgba(47,158,68,.18);margin-bottom:12px}
+.gs-sun{position:absolute;top:8px;left:12px;font-size:30px;animation:gsBob 3.2s ease-in-out infinite}
+.gs-cloud{position:absolute;font-size:24px;opacity:.9;animation:gsDrift 14s linear infinite}
+.gs-cloud.c1{top:10px;left:18%}
+.gs-cloud.c2{top:34px;left:64%;font-size:19px;animation-duration:19s}
+@keyframes gsDrift{0%{transform:translateX(0)}50%{transform:translateX(26px)}100%{transform:translateX(0)}}
+@keyframes gsBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.gs-bubble{position:absolute;top:10px;left:50%;transform:translateX(-50%);max-width:82%;background:#fff;border:2px solid #b2f2bb;color:#1e4620;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:16px;text-align:center;box-shadow:0 4px 12px rgba(27,94,32,.16);z-index:5}
+.gs-bubble::after{content:'';position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);border:5px solid transparent;border-top-color:#fff;border-bottom:0}
+.gs-pond{position:absolute;left:3%;bottom:16px;width:38%;height:64px;background:radial-gradient(ellipse at 50% 40%,#7fd4ff,#2196f3 75%);border-radius:50%;box-shadow:inset 0 -8px 14px rgba(13,71,161,.35),0 3px 8px rgba(27,94,32,.25);cursor:pointer}
+.gs-pond .gs-fish{position:absolute;left:42%;top:6px;font-size:24px;animation:gsJump 2.6s ease-in-out infinite}
+.gs-pond .gs-wave{position:absolute;left:16%;bottom:10px;font-size:15px;color:#e3f2fd;opacity:.85;animation:gsWave 1.8s ease-in-out infinite}
+@keyframes gsJump{0%,100%{transform:translateY(8px) rotate(-8deg)}45%{transform:translateY(-13px) rotate(14deg)}60%{transform:translateY(2px) rotate(4deg)}}
+@keyframes gsWave{0%,100%{transform:translateX(0)}50%{transform:translateX(9px)}}
+.gs-mine{position:absolute;right:3%;bottom:14px;width:36%;height:104px;background:linear-gradient(160deg,#b0a49a,#7d7268 70%);border-radius:48% 52% 14px 14px/78% 82% 14px 14px;box-shadow:inset -10px -12px 18px rgba(0,0,0,.28),0 3px 8px rgba(27,94,32,.25);cursor:pointer}
+.gs-mine::before{content:'';position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:44%;height:62%;background:radial-gradient(ellipse at 50% 30%,#4e4238,#241c15 78%);border-radius:50% 50% 6px 6px/72% 72% 6px 6px}
+.gs-mine .gs-crystal{position:absolute;right:12%;top:16%;font-size:19px;animation:gsSparkle 1.7s ease-in-out infinite;z-index:2}
+@keyframes gsSparkle{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.28) rotate(10deg);opacity:1}}
+.gs-char{position:absolute;bottom:20px;left:43%;width:64px;height:84px;transition:left .65s ease;z-index:4;text-align:center}
+.gs-char.at-pond{left:24%}
+.gs-char.at-mine{left:58%}
+.gs-char .gs-body{display:block;font-size:56px;line-height:1;animation:gsBob 2.2s ease-in-out infinite;filter:drop-shadow(0 4px 4px rgba(27,94,32,.35))}
+.gs-char .gs-tool{position:absolute;top:-6px;right:-16px;font-size:30px;transform-origin:20% 85%;z-index:2}
+.gs-char .gs-tool.swing{animation:gsSwing .55s ease-in-out 2}
+@keyframes gsSwing{0%{transform:rotate(0)}35%{transform:rotate(-52deg)}70%{transform:rotate(24deg)}100%{transform:rotate(0)}}
+.gs-float{position:absolute;font-size:26px;z-index:6;pointer-events:none;animation:gsFloatUp 1.25s ease-out forwards}
+@keyframes gsFloatUp{0%{transform:translateY(0) scale(.7);opacity:0}25%{opacity:1}100%{transform:translateY(-64px) scale(1.15);opacity:0}}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:50;background:linear-gradient(135deg,#1e4620,#2f9e44);color:#fff;padding:12px 18px;border-radius:99px;font-size:13px;font-weight:700;max-width:92vw;text-align:center;display:none;box-shadow:0 10px 26px rgba(20,83,45,.4)}
 #toast.show{animation:toastIn .28s cubic-bezier(.2,1.4,.4,1)}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,14px) scale(.94)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
@@ -478,8 +506,21 @@ header.collapsed #header-body{max-height:0;opacity:0}
       <h2 data-i18n="jobs_t">⚙️ Produksi Berjalan</h2>
       <div id="job-list"></div>
     </div>
+  </section>
+
+  <!-- ============ JELAJAH: MANCING & TAMBANG (v3.8) ============ -->
+  <section class="tab" id="tab-jelajah">
     <div class="card">
       <h2 data-i18n="fish_mine_t">🎣 Memancing &amp; ⛏️ Menambang</h2>
+      <div class="gather-scene" id="gather-scene">
+        <div class="gs-sun">☀️</div>
+        <div class="gs-cloud c1">☁️</div>
+        <div class="gs-cloud c2">☁️</div>
+        <div class="gs-bubble" id="gs-bubble">🎣⛏️</div>
+        <div class="gs-pond" id="gs-pond"><span class="gs-fish">🐟</span><span class="gs-wave">〰️〰️</span></div>
+        <div class="gs-mine" id="gs-mine"><span class="gs-crystal">💎</span></div>
+        <div class="gs-char" id="gs-char"><span class="gs-tool" id="gs-tool">🎣</span><span class="gs-body">🧑‍🌾</span></div>
+      </div>
       <p class="muted" data-i18n="fish_mine_desc">Cooldown 30 menit (lebih cepat dengan skill Jelajah &amp; Musim Panas). Hadiah acak — kadang dapat Permata Panen 💎!</p>
       <div class="row">
         <button class="btn blue" id="btn-fish" style="flex:1" data-i18n="btn_fish">🎣 Mancing</button>
@@ -633,6 +674,7 @@ header.collapsed #header-body{max-height:0;opacity:0}
 <nav>
   <button data-tab="kebun" class="active"><span class="ic">🌱</span><span data-i18n="nav_kebun">Kebun</span></button>
   <button data-tab="hewan"><span class="ic">🐔</span><span data-i18n="nav_hewan">Hewan</span></button>
+  <button data-tab="jelajah"><span class="ic">🎣</span><span data-i18n="nav_jelajah">Jelajah</span></button>
   <button data-tab="produksi"><span class="ic">🏭</span><span data-i18n="nav_produksi">Produksi</span></button>
   <button data-tab="pasar"><span class="ic">🏪</span><span data-i18n="nav_pasar">Pasar</span></button>
   <button data-tab="guild"><span class="ic">🤝</span><span data-i18n="nav_guild">Guild</span></button>
@@ -677,7 +719,7 @@ var LANGS = {
 id:{
 tagline:'Tanam • Panen • Jual • Tukar jadi DOGE 🐶',btn_guide:'❓ Panduan',lang_pick:'🌐 Bahasa',
 hud_coins:'Koin Panen',hud_gems:'Permata',hud_energy:'Energi',hud_regen:'regen 1 / 2 mnt',hud_season:'Musim',hud_skill_note:'Skill Tree (tab Misi)',hud_tourney:'Turnamen Mingguan',
-nav_kebun:'Kebun',nav_hewan:'Hewan',nav_produksi:'Produksi',nav_pasar:'Pasar',nav_guild:'Guild',nav_misi:'Misi',nav_dompet:'Dompet',nav_peringkat:'Peringkat',nav_referral:'Referral',
+nav_kebun:'Kebun',nav_hewan:'Hewan',nav_produksi:'Produksi',nav_pasar:'Pasar',nav_guild:'Guild',nav_misi:'Misi',nav_dompet:'Dompet',nav_peringkat:'Peringkat',nav_referral:'Referral',nav_jelajah:'Jelajah',bubble_both:'Kolam & tambang siap! Mau mancing atau menambang? 🎣⛏️',bubble_fish:'Kolamnya siap! Ayo mancing 🎣',bubble_mine:'Tambangnya siap! Ayo menambang ⛏️',bubble_wait:'Istirahat dulu… tunggu cooldown selesai 😴',
 intro_what_t:'🌱 Apa itu Harvest Farm?',
 intro_what_x:'Game bertani di Telegram: mulai dari kebun kecil, tanam benih, rawat tanaman, pelihara hewan, olah hasil panen jadi produk, lalu jual di pasar. Kumpulkan <b>Koin Panen 🪙</b> dan <b>Permata Panen 💎</b> — Koin bisa kamu tukar jadi <b>DOGE</b> lewat FaucetPay. Makin rajin main, makin besar kebunmu!',
 intro_how_t:'🎮 Cara Main',
@@ -820,7 +862,7 @@ confirm_leave:'Yakin keluar dari guild?'
 en:{
 tagline:'Plant • Harvest • Sell • Trade for DOGE 🐶',btn_guide:'❓ Guide',lang_pick:'🌐 Language',
 hud_coins:'Harvest Coins',hud_gems:'Gems',hud_energy:'Energy',hud_regen:'regen 1 / 2 min',hud_season:'Season',hud_skill_note:'Skill Tree (Quests tab)',hud_tourney:'Weekly Tournament',
-nav_kebun:'Farm',nav_hewan:'Animals',nav_produksi:'Factory',nav_pasar:'Market',nav_guild:'Guild',nav_misi:'Quests',nav_dompet:'Wallet',nav_peringkat:'Ranking',nav_referral:'Referral',
+nav_kebun:'Farm',nav_hewan:'Animals',nav_produksi:'Factory',nav_pasar:'Market',nav_guild:'Guild',nav_misi:'Quests',nav_dompet:'Wallet',nav_peringkat:'Ranking',nav_referral:'Referral',nav_jelajah:'Explore',bubble_both:'Pond & mine are ready! Fishing or mining? 🎣⛏️',bubble_fish:'The pond is ready! Let\'s fish 🎣',bubble_mine:'The mine is ready! Let\'s dig ⛏️',bubble_wait:'Resting… wait for the cooldown 😴',
 intro_what_t:'🌱 What is Harvest Farm?',
 intro_what_x:'A farming game on Telegram: start with a small garden, plant seeds, care for crops, raise animals, turn your harvest into products, then sell them at the market. Collect <b>Harvest Coins 🪙</b> and <b>Harvest Gems 💎</b> — Coins can be exchanged for <b>DOGE</b> via FaucetPay. The more you play, the bigger your farm grows!',
 intro_how_t:'🎮 How to Play',
@@ -963,7 +1005,7 @@ confirm_leave:'Are you sure you want to leave the guild?'
 ru:{
 tagline:'Сажай • Собирай • Продавай • Меняй на DOGE 🐶',btn_guide:'❓ Гайд',lang_pick:'🌐 Язык',
 hud_coins:'Монеты',hud_gems:'Кристаллы',hud_energy:'Энергия',hud_regen:'1 / 2 мин',hud_season:'Сезон',hud_skill_note:'Дерево навыков (вкладка «Задания»)',hud_tourney:'Еженедельный турнир',
-nav_kebun:'Ферма',nav_hewan:'Животные',nav_produksi:'Завод',nav_pasar:'Рынок',nav_guild:'Гильдия',nav_misi:'Задания',nav_dompet:'Кошелёк',nav_peringkat:'Рейтинг',nav_referral:'Рефералка',
+nav_kebun:'Ферма',nav_hewan:'Животные',nav_produksi:'Завод',nav_pasar:'Рынок',nav_guild:'Гильдия',nav_misi:'Задания',nav_dompet:'Кошелёк',nav_peringkat:'Рейтинг',nav_referral:'Рефералка',nav_jelajah:'Поход',bubble_both:'Пруд и шахта готовы! Рыбалка или добыча? 🎣⛏️',bubble_fish:'Пруд готов! Пошли рыбачить 🎣',bubble_mine:'Шахта готова! Пошли копать ⛏️',bubble_wait:'Отдыхаем… ждём перезарядку 😴',
 intro_what_t:'🌱 Что такое Harvest Farm?',
 intro_what_x:'Игра-ферма в Telegram: начни с маленького огорода, сажай семена, ухаживай за растениями, разводи животных, перерабатывай урожай в товары и продавай их на рынке. Собирай <b>Монеты 🪙</b> и <b>Кристаллы урожая 💎</b> — монеты можно обменять на <b>DOGE</b> через FaucetPay. Чем чаще играешь, тем больше твоя ферма!',
 intro_how_t:'🎮 Как играть',
@@ -1104,7 +1146,7 @@ confirm_leave:'Точно покинуть гильдию?'
 es:{
 tagline:'Planta • Cosecha • Vende • Cambia por DOGE 🐶',btn_guide:'❓ Guía',lang_pick:'🌐 Idioma',
 hud_coins:'Monedas',hud_gems:'Gemas',hud_energy:'Energía',hud_regen:'regen 1 / 2 min',hud_season:'Temporada',hud_skill_note:'Habilidades (pestaña Misiones)',hud_tourney:'Torneo Semanal',
-nav_kebun:'Granja',nav_hewan:'Animales',nav_produksi:'Fábrica',nav_pasar:'Mercado',nav_guild:'Gremio',nav_misi:'Misiones',nav_dompet:'Billetera',nav_peringkat:'Ranking',nav_referral:'Referidos',
+nav_kebun:'Granja',nav_hewan:'Animales',nav_produksi:'Fábrica',nav_pasar:'Mercado',nav_guild:'Gremio',nav_misi:'Misiones',nav_dompet:'Billetera',nav_peringkat:'Ranking',nav_referral:'Referidos',nav_jelajah:'Explorar',bubble_both:'¡Estanque y mina listos! ¿Pescar o minar? 🎣⛏️',bubble_fish:'¡El estanque está listo! A pescar 🎣',bubble_mine:'¡La mina está lista! A excavar ⛏️',bubble_wait:'Descansando… espera el enfriamiento 😴',
 intro_what_t:'🌱 ¿Qué es Harvest Farm?',
 intro_what_x:'Un juego de granja en Telegram: empieza con un huerto pequeño, planta semillas, cuida los cultivos, cría animales, convierte tu cosecha en productos y véndelos en el mercado. Gana <b>Monedas 🪙</b> y <b>Gemas de Cosecha 💎</b> — las monedas se pueden cambiar por <b>DOGE</b> con FaucetPay. ¡Cuanto más juegues, más grande será tu granja!',
 intro_how_t:'🎮 Cómo jugar',
@@ -1245,7 +1287,7 @@ confirm_leave:'¿Seguro que quieres salir del gremio?'
 pt:{
 tagline:'Plante • Colha • Venda • Troque por DOGE 🐶',btn_guide:'❓ Guia',lang_pick:'🌐 Idioma',
 hud_coins:'Moedas',hud_gems:'Gemas',hud_energy:'Energia',hud_regen:'regen 1 / 2 min',hud_season:'Temporada',hud_skill_note:'Habilidades (aba Missões)',hud_tourney:'Torneio Semanal',
-nav_kebun:'Fazenda',nav_hewan:'Animais',nav_produksi:'Fábrica',nav_pasar:'Mercado',nav_guild:'Guilda',nav_misi:'Missões',nav_dompet:'Carteira',nav_peringkat:'Ranking',nav_referral:'Indicação',
+nav_kebun:'Fazenda',nav_hewan:'Animais',nav_produksi:'Fábrica',nav_pasar:'Mercado',nav_guild:'Guilda',nav_misi:'Missões',nav_dompet:'Carteira',nav_peringkat:'Ranking',nav_referral:'Indicação',nav_jelajah:'Explorar',bubble_both:'Lago e mina prontos! Pescar ou minerar? 🎣⛏️',bubble_fish:'O lago está pronto! Vamos pescar 🎣',bubble_mine:'A mina está pronta! Vamos cavar ⛏️',bubble_wait:'Descansando… aguarde o tempo de espera 😴',
 intro_what_t:'🌱 O que é Harvest Farm?',
 intro_what_x:'Um jogo de fazenda no Telegram: comece com uma horta pequena, plante sementes, cuide das plantas, crie animais, transforme sua colheita em produtos e venda no mercado. Ganhe <b>Moedas 🪙</b> e <b>Gemas da Colheita 💎</b> — as moedas podem ser trocadas por <b>DOGE</b> via FaucetPay. Quanto mais você jogar, maior fica sua fazenda!',
 intro_how_t:'🎮 Como jogar',
@@ -2281,6 +2323,33 @@ function renderProduction(){
     fc: (u.fish_count || 0), mc: (u.mine_count || 0)});
   $('btn-fish').disabled = (u.fish_cooldown_in || 0) > 0;
   $('btn-mine').disabled = (u.mine_cooldown_in || 0) > 0;
+  // v3.8: gelembung bicara karakter di tab Jelajah mengikuti cooldown
+  var bubble = $('gs-bubble');
+  if (bubble) {
+    var fishReady = (u.fish_cooldown_in || 0) <= 0, mineReady = (u.mine_cooldown_in || 0) <= 0;
+    bubble.textContent = (fishReady && mineReady) ? t('bubble_both')
+      : fishReady ? t('bubble_fish') : mineReady ? t('bubble_mine') : t('bubble_wait');
+  }
+}
+/* v3.8: animasi karakter Jelajah — jalan ke kolam/tambang, ayun alat,
+   lalu emoji hasil melayang saat aksi berhasil. */
+function gatherAnim(kind){
+  var charEl = $('gs-char'), toolEl = $('gs-tool');
+  if (!charEl || !toolEl) return;
+  charEl.classList.remove('at-pond', 'at-mine');
+  charEl.classList.add(kind === 'fish' ? 'at-pond' : 'at-mine');
+  toolEl.textContent = kind === 'fish' ? '🎣' : '⛏️';
+  toolEl.classList.remove('swing'); void toolEl.offsetWidth; toolEl.classList.add('swing');
+}
+function gsFloat(emoji){
+  var scene = $('gather-scene'), charEl = $('gs-char');
+  if (!scene || !charEl) return;
+  var s = document.createElement('span');
+  s.className = 'gs-float'; s.textContent = emoji;
+  s.style.left = (charEl.offsetLeft + 18) + 'px';
+  s.style.bottom = '96px';
+  scene.appendChild(s);
+  setTimeout(function(){ if (s.parentNode) s.parentNode.removeChild(s); }, 1300);
 }
 function renderGuild(){
   var g = S.guild;
@@ -2578,8 +2647,12 @@ if (_mb) _mb.addEventListener('click', function(){
 paintMusicBtn();
 var _lu = $('btn-levelup-ok');
 if (_lu) _lu.addEventListener('click', function(){ $('levelup-overlay').hidden = true; sfx('click'); });
-$('btn-fish').addEventListener('click', function(){ doAction('fish', {}, t('toast_fish'), this); });
-$('btn-mine').addEventListener('click', function(){ doAction('mine', {}, t('toast_mine'), this); });
+$('btn-fish').addEventListener('click', function(){ gatherAnim('fish'); doAction('fish', {}, t('toast_fish'), this).then(function(ok){ if (ok) gsFloat('🐟'); }); });
+$('btn-mine').addEventListener('click', function(){ gatherAnim('mine'); doAction('mine', {}, t('toast_mine'), this).then(function(ok){ if (ok) gsFloat('💎'); }); });
+/* Ketuk kolam/tambang di adegan = sama dengan tombolnya (bila tidak cooldown) */
+var _pond = $('gs-pond'), _mine = $('gs-mine');
+if (_pond) _pond.addEventListener('click', function(){ var b = $('btn-fish'); if (b && !b.disabled) b.click(); });
+if (_mine) _mine.addEventListener('click', function(){ var b = $('btn-mine'); if (b && !b.disabled) b.click(); });
 $('btn-create-guild').addEventListener('click', function(){
   var name = $('guild-name').value.trim();
   if (name.length < 3) { toast(t('guild_name_short'), true); return; }
