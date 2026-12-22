@@ -137,6 +137,7 @@ nav button.active{color:var(--leaf-d);font-weight:800}
 nav button.active .ic{background:linear-gradient(180deg,#d3f9d8,#b2f2bb);transform:translateY(-2px) scale(1.08);box-shadow:0 4px 10px rgba(47,158,68,.25)}
 /* ============ v3.8: Tab Jelajah & kandang — karakter 3D (Three.js) ============ */
 .scene3d{position:absolute;inset:0}
+.npc-scene{height:175px;margin-bottom:12px}
 .scene3d canvas{display:block;width:100%;height:100%}
 .scene3d .scene3d-fallback{display:flex;align-items:center;justify-content:center;height:100%;font-size:54px;letter-spacing:8px}
 .gather-scene{position:relative;height:215px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#aee3ff 0%,#d8f3ff 52%,#b9e7a8 53%,#8fd07a 100%);box-shadow:inset 0 0 0 2px rgba(47,158,68,.18);margin-bottom:12px}
@@ -383,6 +384,7 @@ header.collapsed #header-body{max-height:0;opacity:0}
         <span class="pill" id="streak-pill">🔥 Streak: — days</span>
       </div>
       <p class="muted" id="garden-hint" data-i18n="garden_hint">Ketuk petak kosong untuk menanam, tanaman tumbuh untuk menyiram / memupuk, tanaman siap untuk memanen. Hama muncul? Ketuk cepat untuk mengusir!</p>
+      <div class="gather-scene npc-scene" id="npc-kebun"><div class="scene3d" id="npc3d-kebun"></div><div class="gs-bubble" data-i18n="npc_kebun">🧑‍🌾🌱</div></div>
       <div class="row" id="farm3d-bar" hidden>
         <button class="btn small" id="btn-farm3d-toggle">👁 3D</button>
         <button class="btn ghost small" id="btn-farm3d-night">🌙 Malam</button>
@@ -441,6 +443,7 @@ header.collapsed #header-body{max-height:0;opacity:0}
   <!-- ============ PASAR ============ -->
   <section class="tab" id="tab-pasar">
     <div class="card">
+      <div class="gather-scene npc-scene" id="npc-pasar"><div class="scene3d" id="npc3d-pasar"></div><div class="gs-bubble" data-i18n="npc_pasar">🧑‍🌾🏪</div></div>
       <h2 data-i18n="seed_shop_t">🌱 Toko Benih</h2>
       <div id="seed-shop"></div>
       <h3 data-i18n="fert_shop_t">🧪 Toko Pupuk &amp; Pakan</h3>
@@ -481,6 +484,7 @@ header.collapsed #header-body{max-height:0;opacity:0}
   <!-- ============ PRODUKSI (v2) ============ -->
   <section class="tab" id="tab-produksi">
     <div class="card">
+      <div class="gather-scene npc-scene" id="npc-produksi"><div class="scene3d" id="npc3d-produksi"></div><div class="gs-bubble" data-i18n="npc_produksi">👷🏭</div></div>
       <h2 data-i18n="prod_t">🏭 Bangunan Produksi</h2>
       <p class="muted" data-i18n="prod_desc">Olah hasil panen jadi produk yang lebih mahal. Bangunan butuh Level tertentu &amp; Koin.</p>
       <div id="building-list"></div>
@@ -511,6 +515,7 @@ header.collapsed #header-body{max-height:0;opacity:0}
   <!-- ============ GUILD (v2) ============ -->
   <section class="tab" id="tab-guild">
     <div class="card">
+      <div class="gather-scene npc-scene" id="npc-guild"><div class="scene3d" id="npc3d-guild"></div><div class="gs-bubble" data-i18n="npc_guild">🤝🏕️</div></div>
       <h2 data-i18n="my_guild_t">🤝 Guild-ku</h2>
       <div id="my-guild"></div>
     </div>
@@ -529,6 +534,7 @@ header.collapsed #header-body{max-height:0;opacity:0}
   <!-- ============ MISI ============ -->
   <section class="tab" id="tab-misi">
     <div class="card">
+      <div class="gather-scene npc-scene" id="npc-misi"><div class="scene3d" id="npc3d-misi"></div><div class="gs-bubble" data-i18n="npc_misi">🧑‍🌾🎯</div></div>
       <h2 data-i18n="daily_t">🎁 Bonus Login Harian</h2>
       <p class="muted" id="daily-desc">Streak <b>—</b> days • Claim 1× a day, don't break it! 7-day streak = +2 💎</p>
       <button class="btn gold block" id="btn-claim-daily" data-i18n="btn_claim_daily">🎁 Klaim Bonus Harian</button>
@@ -563,6 +569,7 @@ header.collapsed #header-body{max-height:0;opacity:0}
   <!-- ============ DOMPET ============ -->
   <section class="tab" id="tab-dompet">
     <div class="card">
+      <div class="gather-scene npc-scene" id="npc-dompet"><div class="scene3d" id="npc3d-dompet"></div><div class="gs-bubble" data-i18n="npc_dompet">🧑‍💼👛</div></div>
       <h2 data-i18n="wallet_t">👛 Dompet</h2>
       <div class="kvs">
         <div><span data-i18n="wallet_coins">Saldo Koin</span><b id="wallet-coins">—</b></div>
@@ -614,6 +621,7 @@ header.collapsed #header-body{max-height:0;opacity:0}
   <!-- ============ PERINGKAT ============ -->
   <section class="tab" id="tab-peringkat">
     <div class="card">
+      <div class="gather-scene npc-scene" id="npc-peringkat"><div class="scene3d" id="npc3d-peringkat"></div><div class="gs-bubble" data-i18n="npc_peringkat">🏆🎉</div></div>
       <h2 data-i18n="lb_t">🏆 Peringkat — Top Petani</h2>
       <div id="leaderboard"><div class="loader"><span class="spin">🏆</span><br><span data-i18n="loading_lb">Memuat peringkat…</span></div></div>
       <button class="btn ghost block" id="btn-refresh-lb" style="margin-top:10px" data-i18n="btn_refresh_lb">🔄 Refresh</button>
@@ -623,6 +631,7 @@ header.collapsed #header-body{max-height:0;opacity:0}
   <!-- ============ REFERRAL (v3) ============ -->
   <section class="tab" id="tab-referral">
     <div class="card">
+      <div class="gather-scene npc-scene" id="npc-referral"><div class="scene3d" id="npc3d-referral"></div><div class="gs-bubble" data-i18n="npc_referral">🎁👋</div></div>
       <h2 data-i18n="ref_t">🎁 Referral — Ajak Teman</h2>
       <p class="muted" data-i18n="ref_desc" data-i18n-html="1">Bagikan link referral kamu. Teman yang masuk lewat linkmu dapat <b>+200 Koin</b> — dan saat dia mencapai <b>Level 3</b>, kamu dapat <b>+500 Koin + 2 💎 Permata Panen</b>!</p>
       <label data-i18n="ref_link_l">Link referral kamu</label>
@@ -697,7 +706,7 @@ var LANGS = {
 id:{
 tagline:'Tanam • Panen • Jual • Tukar jadi DOGE 🐶',btn_guide:'❓ Panduan',lang_pick:'🌐 Bahasa',
 hud_coins:'Koin Panen',hud_gems:'Permata',hud_energy:'Energi',hud_regen:'regen 1 / 2 mnt',hud_season:'Musim',hud_skill_note:'Skill Tree (tab Misi)',hud_tourney:'Turnamen Mingguan',
-nav_kebun:'Kebun',nav_hewan:'Hewan',nav_produksi:'Produksi',nav_pasar:'Pasar',nav_guild:'Guild',nav_misi:'Misi',nav_dompet:'Dompet',nav_peringkat:'Peringkat',nav_referral:'Referral',nav_jelajah:'Jelajah',bubble_both:'Kolam & tambang siap! Mau mancing atau menambang? 🎣⛏️',bubble_fish:'Kolamnya siap! Ayo mancing 🎣',bubble_mine:'Tambangnya siap! Ayo menambang ⛏️',bubble_wait:'Istirahat dulu… tunggu cooldown selesai 😴',pen_empty:'Kandang masih kosong — beli hewan pertamamu di bawah! 🐔',pen_ready:'Ada hasil siap diambil! Ketuk hewannya ✨',pen_hungry:'Ada yang lapar, beri pakan ya 🌾',pen_happy:'Semua hewan kenyang & bahagia ❤️',
+nav_kebun:'Kebun',nav_hewan:'Hewan',nav_produksi:'Produksi',nav_pasar:'Pasar',nav_guild:'Guild',nav_misi:'Misi',nav_dompet:'Dompet',nav_peringkat:'Peringkat',nav_referral:'Referral',nav_jelajah:'Jelajah',bubble_both:'Kolam & tambang siap! Mau mancing atau menambang? 🎣⛏️',bubble_fish:'Kolamnya siap! Ayo mancing 🎣',bubble_mine:'Tambangnya siap! Ayo menambang ⛏️',bubble_wait:'Istirahat dulu… tunggu cooldown selesai 😴',pen_empty:'Kandang masih kosong — beli hewan pertamamu di bawah! 🐔',pen_ready:'Ada hasil siap diambil! Ketuk hewannya ✨',pen_hungry:'Ada yang lapar, beri pakan ya 🌾',pen_happy:'Semua hewan kenyang & bahagia ❤️',npc_kebun:'Siram tanamanmu biar cepat tumbuh! 💧',npc_produksi:'Olah hasil panen jadi produk mahal! 🏭',npc_pasar:'Benih segar hari ini, harga bersahabat! 🏪',npc_guild:'Bersama guild, panen makin seru! 🤝',npc_misi:'Ada misi menantimu, petani! 🎯',npc_dompet:'Koinmu aman di sini 🪙',npc_peringkat:'Siapa petani terhebat musim ini? 🏆',npc_referral:'Ajak teman, dapat hadiah! 🎁',
 intro_what_t:'🌱 Apa itu Harvest Farm?',
 intro_what_x:'Game bertani di Telegram: mulai dari kebun kecil, tanam benih, rawat tanaman, pelihara hewan, olah hasil panen jadi produk, lalu jual di pasar. Kumpulkan <b>Koin Panen 🪙</b> dan <b>Permata Panen 💎</b> — Koin bisa kamu tukar jadi <b>DOGE</b> lewat FaucetPay. Makin rajin main, makin besar kebunmu!',
 intro_how_t:'🎮 Cara Main',
@@ -840,7 +849,7 @@ confirm_leave:'Yakin keluar dari guild?'
 en:{
 tagline:'Plant • Harvest • Sell • Trade for DOGE 🐶',btn_guide:'❓ Guide',lang_pick:'🌐 Language',
 hud_coins:'Harvest Coins',hud_gems:'Gems',hud_energy:'Energy',hud_regen:'regen 1 / 2 min',hud_season:'Season',hud_skill_note:'Skill Tree (Quests tab)',hud_tourney:'Weekly Tournament',
-nav_kebun:'Farm',nav_hewan:'Animals',nav_produksi:'Factory',nav_pasar:'Market',nav_guild:'Guild',nav_misi:'Quests',nav_dompet:'Wallet',nav_peringkat:'Ranking',nav_referral:'Referral',nav_jelajah:'Explore',bubble_both:'Pond & mine are ready! Fishing or mining? 🎣⛏️',bubble_fish:'The pond is ready! Let\'s fish 🎣',bubble_mine:'The mine is ready! Let\'s dig ⛏️',bubble_wait:'Resting… wait for the cooldown 😴',pen_empty:'The pen is empty — buy your first animal below! 🐔',pen_ready:'Produce is ready! Tap the animal ✨',pen_hungry:'Someone is hungry, please feed them 🌾',pen_happy:'All animals are fed & happy ❤️',
+nav_kebun:'Farm',nav_hewan:'Animals',nav_produksi:'Factory',nav_pasar:'Market',nav_guild:'Guild',nav_misi:'Quests',nav_dompet:'Wallet',nav_peringkat:'Ranking',nav_referral:'Referral',nav_jelajah:'Explore',bubble_both:'Pond & mine are ready! Fishing or mining? 🎣⛏️',bubble_fish:'The pond is ready! Let\'s fish 🎣',bubble_mine:'The mine is ready! Let\'s dig ⛏️',bubble_wait:'Resting… wait for the cooldown 😴',pen_empty:'The pen is empty — buy your first animal below! 🐔',pen_ready:'Produce is ready! Tap the animal ✨',pen_hungry:'Someone is hungry, please feed them 🌾',pen_happy:'All animals are fed & happy ❤️',npc_kebun:'Water your crops so they grow fast! 💧',npc_produksi:'Turn harvests into pricey products! 🏭',npc_pasar:'Fresh seeds today, friendly prices! 🏪',npc_guild:'Harvesting is better with a guild! 🤝',npc_misi:'Quests are waiting for you, farmer! 🎯',npc_dompet:'Your coins are safe here 🪙',npc_peringkat:'Who is the greatest farmer this season? 🏆',npc_referral:'Invite friends, earn rewards! 🎁',
 intro_what_t:'🌱 What is Harvest Farm?',
 intro_what_x:'A farming game on Telegram: start with a small garden, plant seeds, care for crops, raise animals, turn your harvest into products, then sell them at the market. Collect <b>Harvest Coins 🪙</b> and <b>Harvest Gems 💎</b> — Coins can be exchanged for <b>DOGE</b> via FaucetPay. The more you play, the bigger your farm grows!',
 intro_how_t:'🎮 How to Play',
@@ -983,7 +992,7 @@ confirm_leave:'Are you sure you want to leave the guild?'
 ru:{
 tagline:'Сажай • Собирай • Продавай • Меняй на DOGE 🐶',btn_guide:'❓ Гайд',lang_pick:'🌐 Язык',
 hud_coins:'Монеты',hud_gems:'Кристаллы',hud_energy:'Энергия',hud_regen:'1 / 2 мин',hud_season:'Сезон',hud_skill_note:'Дерево навыков (вкладка «Задания»)',hud_tourney:'Еженедельный турнир',
-nav_kebun:'Ферма',nav_hewan:'Животные',nav_produksi:'Завод',nav_pasar:'Рынок',nav_guild:'Гильдия',nav_misi:'Задания',nav_dompet:'Кошелёк',nav_peringkat:'Рейтинг',nav_referral:'Рефералка',nav_jelajah:'Поход',bubble_both:'Пруд и шахта готовы! Рыбалка или добыча? 🎣⛏️',bubble_fish:'Пруд готов! Пошли рыбачить 🎣',bubble_mine:'Шахта готова! Пошли копать ⛏️',bubble_wait:'Отдыхаем… ждём перезарядку 😴',pen_empty:'Загон пуст — купи первое животное ниже! 🐔',pen_ready:'Продукция готова! Нажми на животное ✨',pen_hungry:'Кто-то голоден, покорми 🌾',pen_happy:'Все животные сыты и счастливы ❤️',
+nav_kebun:'Ферма',nav_hewan:'Животные',nav_produksi:'Завод',nav_pasar:'Рынок',nav_guild:'Гильдия',nav_misi:'Задания',nav_dompet:'Кошелёк',nav_peringkat:'Рейтинг',nav_referral:'Рефералка',nav_jelajah:'Поход',bubble_both:'Пруд и шахта готовы! Рыбалка или добыча? 🎣⛏️',bubble_fish:'Пруд готов! Пошли рыбачить 🎣',bubble_mine:'Шахта готова! Пошли копать ⛏️',bubble_wait:'Отдыхаем… ждём перезарядку 😴',pen_empty:'Загон пуст — купи первое животное ниже! 🐔',pen_ready:'Продукция готова! Нажми на животное ✨',pen_hungry:'Кто-то голоден, покорми 🌾',pen_happy:'Все животные сыты и счастливы ❤️',npc_kebun:'Поливай посевы, чтобы росли быстрее! 💧',npc_produksi:'Превращай урожай в дорогие продукты! 🏭',npc_pasar:'Свежие семена сегодня, цены дружелюбные! 🏪',npc_guild:'С гильдией урожай веселее! 🤝',npc_misi:'Задания ждут тебя, фермер! 🎯',npc_dompet:'Твои монеты здесь в безопасности 🪙',npc_peringkat:'Кто лучший фермер сезона? 🏆',npc_referral:'Приглашай друзей, получай награды! 🎁',
 intro_what_t:'🌱 Что такое Harvest Farm?',
 intro_what_x:'Игра-ферма в Telegram: начни с маленького огорода, сажай семена, ухаживай за растениями, разводи животных, перерабатывай урожай в товары и продавай их на рынке. Собирай <b>Монеты 🪙</b> и <b>Кристаллы урожая 💎</b> — монеты можно обменять на <b>DOGE</b> через FaucetPay. Чем чаще играешь, тем больше твоя ферма!',
 intro_how_t:'🎮 Как играть',
@@ -1124,7 +1133,7 @@ confirm_leave:'Точно покинуть гильдию?'
 es:{
 tagline:'Planta • Cosecha • Vende • Cambia por DOGE 🐶',btn_guide:'❓ Guía',lang_pick:'🌐 Idioma',
 hud_coins:'Monedas',hud_gems:'Gemas',hud_energy:'Energía',hud_regen:'regen 1 / 2 min',hud_season:'Temporada',hud_skill_note:'Habilidades (pestaña Misiones)',hud_tourney:'Torneo Semanal',
-nav_kebun:'Granja',nav_hewan:'Animales',nav_produksi:'Fábrica',nav_pasar:'Mercado',nav_guild:'Gremio',nav_misi:'Misiones',nav_dompet:'Billetera',nav_peringkat:'Ranking',nav_referral:'Referidos',nav_jelajah:'Explorar',bubble_both:'¡Estanque y mina listos! ¿Pescar o minar? 🎣⛏️',bubble_fish:'¡El estanque está listo! A pescar 🎣',bubble_mine:'¡La mina está lista! A excavar ⛏️',bubble_wait:'Descansando… espera el enfriamiento 😴',pen_empty:'¡El corral está vacío — compra tu primer animal abajo! 🐔',pen_ready:'¡Producto listo! Toca el animal ✨',pen_hungry:'Alguien tiene hambre, dale comida 🌾',pen_happy:'Todos los animales están alimentados y felices ❤️',
+nav_kebun:'Granja',nav_hewan:'Animales',nav_produksi:'Fábrica',nav_pasar:'Mercado',nav_guild:'Gremio',nav_misi:'Misiones',nav_dompet:'Billetera',nav_peringkat:'Ranking',nav_referral:'Referidos',nav_jelajah:'Explorar',bubble_both:'¡Estanque y mina listos! ¿Pescar o minar? 🎣⛏️',bubble_fish:'¡El estanque está listo! A pescar 🎣',bubble_mine:'¡La mina está lista! A excavar ⛏️',bubble_wait:'Descansando… espera el enfriamiento 😴',pen_empty:'¡El corral está vacío — compra tu primer animal abajo! 🐔',pen_ready:'¡Producto listo! Toca el animal ✨',pen_hungry:'Alguien tiene hambre, dale comida 🌾',pen_happy:'Todos los animales están alimentados y felices ❤️',npc_kebun:'¡Riega tus cultivos para que crezcan rápido! 💧',npc_produksi:'¡Convierte la cosecha en productos caros! 🏭',npc_pasar:'¡Semillas frescas hoy, precios amables! 🏪',npc_guild:'¡Cosechar con gremio es mejor! 🤝',npc_misi:'¡Las misiones te esperan, granjero! 🎯',npc_dompet:'Tus monedas están seguras aquí 🪙',npc_peringkat:'¿Quién es el mejor granjero de la temporada? 🏆',npc_referral:'¡Invita amigos y gana premios! 🎁',
 intro_what_t:'🌱 ¿Qué es Harvest Farm?',
 intro_what_x:'Un juego de granja en Telegram: empieza con un huerto pequeño, planta semillas, cuida los cultivos, cría animales, convierte tu cosecha en productos y véndelos en el mercado. Gana <b>Monedas 🪙</b> y <b>Gemas de Cosecha 💎</b> — las monedas se pueden cambiar por <b>DOGE</b> con FaucetPay. ¡Cuanto más juegues, más grande será tu granja!',
 intro_how_t:'🎮 Cómo jugar',
@@ -1265,7 +1274,7 @@ confirm_leave:'¿Seguro que quieres salir del gremio?'
 pt:{
 tagline:'Plante • Colha • Venda • Troque por DOGE 🐶',btn_guide:'❓ Guia',lang_pick:'🌐 Idioma',
 hud_coins:'Moedas',hud_gems:'Gemas',hud_energy:'Energia',hud_regen:'regen 1 / 2 min',hud_season:'Temporada',hud_skill_note:'Habilidades (aba Missões)',hud_tourney:'Torneio Semanal',
-nav_kebun:'Fazenda',nav_hewan:'Animais',nav_produksi:'Fábrica',nav_pasar:'Mercado',nav_guild:'Guilda',nav_misi:'Missões',nav_dompet:'Carteira',nav_peringkat:'Ranking',nav_referral:'Indicação',nav_jelajah:'Explorar',bubble_both:'Lago e mina prontos! Pescar ou minerar? 🎣⛏️',bubble_fish:'O lago está pronto! Vamos pescar 🎣',bubble_mine:'A mina está pronta! Vamos cavar ⛏️',bubble_wait:'Descansando… aguarde o tempo de espera 😴',pen_empty:'O curral está vazio — compre seu primeiro animal abaixo! 🐔',pen_ready:'Produto pronto! Toque no animal ✨',pen_hungry:'Alguém está com fome, alimente 🌾',pen_happy:'Todos os animais estão alimentados e felizes ❤️',
+nav_kebun:'Fazenda',nav_hewan:'Animais',nav_produksi:'Fábrica',nav_pasar:'Mercado',nav_guild:'Guilda',nav_misi:'Missões',nav_dompet:'Carteira',nav_peringkat:'Ranking',nav_referral:'Indicação',nav_jelajah:'Explorar',bubble_both:'Lago e mina prontos! Pescar ou minerar? 🎣⛏️',bubble_fish:'O lago está pronto! Vamos pescar 🎣',bubble_mine:'A mina está pronta! Vamos cavar ⛏️',bubble_wait:'Descansando… aguarde o tempo de espera 😴',pen_empty:'O curral está vazio — compre seu primeiro animal abaixo! 🐔',pen_ready:'Produto pronto! Toque no animal ✨',pen_hungry:'Alguém está com fome, alimente 🌾',pen_happy:'Todos os animais estão alimentados e felizes ❤️',npc_kebun:'Regue suas plantações para crescerem rápido! 💧',npc_produksi:'Transforme a colheita em produtos caros! 🏭',npc_pasar:'Sementes frescas hoje, preços amigos! 🏪',npc_guild:'Colher com guilda é melhor! 🤝',npc_misi:'As missões esperam por você, fazendeiro! 🎯',npc_dompet:'Suas moedas estão seguras aqui 🪙',npc_peringkat:'Quem é o maior fazendeiro da temporada? 🏆',npc_referral:'Convide amigos e ganhe prêmios! 🎁',
 intro_what_t:'🌱 O que é Harvest Farm?',
 intro_what_x:'Um jogo de fazenda no Telegram: comece com uma horta pequena, plante sementes, cuide das plantas, crie animais, transforme sua colheita em produtos e venda no mercado. Ganhe <b>Moedas 🪙</b> e <b>Gemas da Colheita 💎</b> — as moedas podem ser trocadas por <b>DOGE</b> via FaucetPay. Quanto mais você jogar, maior fica sua fazenda!',
 intro_how_t:'🎮 Como jogar',
@@ -2522,6 +2531,7 @@ document.querySelectorAll('nav button').forEach(function(b){
     var tab = b.getAttribute('data-tab');
     document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
     $('tab-' + tab).classList.add('active');
+    if (typeof Char3D !== 'undefined') { try { Char3D.showTab(tab); } catch(e){} }
     if (tab === 'peringkat') loadLeaderboard();
     if (tab === 'pasar') refreshMarket();
     window.scrollTo({top:0, behavior:'smooth'});
@@ -3591,20 +3601,25 @@ var Char3D = (function(){
   function cone(r, h, color, x, y, z, seg){ return mesh(new THREE.ConeGeometry(r, h, seg || 10), mat(color), x, y, z); }
 
   /* ---------- pembangun karakter ---------- */
-  function makeFarmer(){
+  function makePerson(opts){
+    opts = opts || {};
     var g = new THREE.Group();
-    var skin = 0xf2c79b, shirt = 0xd94f3d, jeans = 0x2f6fb2, straw = 0xe8c96a, brown = 0x7a4a21;
+    var skin = opts.skin || 0xf2c79b, shirt = opts.shirt || 0xd94f3d;
+    var pants = opts.pants || 0x2f6fb2, brown = 0x7a4a21;
     function leg(side){
       var hip = new THREE.Group(); hip.position.set(0.22 * side, 0.98, 0);
-      hip.add(box(0.34, 0.92, 0.4, jeans, 0, -0.46, 0));
+      hip.add(box(0.34, 0.92, 0.4, pants, 0, -0.46, 0));
       hip.add(box(0.38, 0.2, 0.56, brown, 0, -0.9, 0.07));
       g.add(hip); return hip;
     }
     var legL = leg(-1), legR = leg(1);
-    g.add(box(0.95, 0.95, 0.55, jeans, 0, 1.42, 0));            // overall
-    g.add(box(0.98, 0.5, 0.58, shirt, 0, 1.92, 0));             // kemeja
-    g.add(box(0.2, 0.55, 0.06, jeans, -0.28, 1.78, 0.3));       // tali overall
-    g.add(box(0.2, 0.55, 0.06, jeans, 0.28, 1.78, 0.3));
+    g.add(box(0.95, 0.95, 0.55, pants, 0, 1.42, 0));
+    g.add(box(0.98, 0.5, 0.58, shirt, 0, 1.92, 0));
+    if (opts.overall) {
+      g.add(box(0.2, 0.55, 0.06, pants, -0.28, 1.78, 0.3));
+      g.add(box(0.2, 0.55, 0.06, pants, 0.28, 1.78, 0.3));
+    }
+    if (opts.apron) g.add(box(0.78, 1.05, 0.07, opts.apron, 0, 1.5, 0.31));
     function arm(side){
       var sh = new THREE.Group(); sh.position.set(0.6 * side, 2.08, 0);
       sh.add(box(0.3, 0.88, 0.34, shirt, 0, -0.4, 0));
@@ -3617,23 +3632,38 @@ var Char3D = (function(){
     head.add(sph(0.43, skin, 0, 0, 0));
     head.add(sph(0.055, 0x222222, -0.15, 0.05, 0.4));
     head.add(sph(0.055, 0x222222, 0.15, 0.05, 0.4));
-    head.add(sph(0.09, 0xf0a868, 0, -0.08, 0.42));              // hidung
-    head.add(cyl(0.64, 0.68, 0.09, straw, 0, 0.3, 0, 16));      // topi
-    head.add(cyl(0.4, 0.45, 0.36, straw, 0, 0.48, 0, 16));
+    head.add(sph(0.09, 0xf0a868, 0, -0.08, 0.42));
+    var hat = opts.hat || 'straw', hatColor = opts.hatColor || 0xe8c96a;
+    if (hat === 'straw') {
+      head.add(cyl(0.64, 0.68, 0.09, hatColor, 0, 0.3, 0, 16));
+      head.add(cyl(0.4, 0.45, 0.36, hatColor, 0, 0.48, 0, 16));
+    } else if (hat === 'cap') {
+      var capTop = sph(0.45, hatColor, 0, 0.14, 0); capTop.scale.y = 0.62; head.add(capTop);
+      head.add(box(0.52, 0.07, 0.42, hatColor, 0, 0.22, 0.52));
+    } else if (hat === 'bandana') {
+      var band = sph(0.45, hatColor, 0, 0.16, 0); band.scale.y = 0.66; head.add(band);
+      head.add(sph(0.13, hatColor, 0.4, 0.34, -0.1));
+    } else {
+      var hair = sph(0.45, opts.hair || 0x4a3220, 0, 0.13, -0.04); hair.scale.y = 0.78; head.add(hair);
+    }
     g.add(head);
-    // alat di tangan kanan: pancing & beliung (bergantian tampil)
+    return {g: g, legL: legL, legR: legR, armL: armL, armR: armR, head: head};
+  }
+  function makeFarmer(){
+    var p = makePerson({overall: true});
     var rod = new THREE.Group(); rod.position.set(0, -0.9, 0.12);
     var rodStick = cyl(0.035, 0.05, 2.6, 0x8a5a2b, 0, 1.1, 0, 6);
     rodStick.rotation.z = -0.55; rod.add(rodStick);
     var line = cyl(0.012, 0.012, 1.5, 0xeeeeee, 1.32, 1.35, 0, 4); rod.add(line);
     rod.add(sph(0.07, 0xe03131, 1.32, 0.58, 0));
-    rod.visible = false; armR.add(rod);
+    rod.visible = false; p.armR.add(rod);
     var pick = new THREE.Group(); pick.position.set(0, -0.9, 0.12);
     pick.add(cyl(0.05, 0.05, 1.35, 0x8a5a2b, 0, 0.45, 0, 8));
     var pickHeadL = cone(0.11, 0.85, 0x9aa5b1, -0.38, 1.12, 0, 8); pickHeadL.rotation.z = 1.85; pick.add(pickHeadL);
     var pickHeadR = cone(0.11, 0.85, 0x9aa5b1, 0.38, 1.12, 0, 8); pickHeadR.rotation.z = -1.85; pick.add(pickHeadR);
-    pick.visible = false; armR.add(pick);
-    return {g: g, legL: legL, legR: legR, armL: armL, armR: armR, head: head, rod: rod, pick: pick};
+    pick.visible = false; p.armR.add(pick);
+    p.rod = rod; p.pick = pick;
+    return p;
   }
   function makeChicken(){
     var g = new THREE.Group();
@@ -4029,9 +4059,356 @@ var Char3D = (function(){
     });
   }
 
+  /* ---------- NPC di semua tempat (v3.9) ---------- */
+  var npcScenes = {};
+  function personIdle(p, t, phase, mode){
+    p.g.position.y = Math.abs(Math.sin(t * 2.2 + phase)) * 0.045;
+    p.head.rotation.y = Math.sin(t * 0.7 + phase) * 0.16;
+    if (mode === 'wave') {
+      p.armR.rotation.z = 2.5 + Math.sin(t * 3.4 + phase) * 0.35;
+      p.armR.rotation.x = 0;
+      p.armL.rotation.x = Math.sin(t * 2.2 + phase) * 0.12;
+    } else if (mode === 'hammer') {
+      p.armR.rotation.x = -1.2 + Math.sin(t * 6 + phase) * 0.55;
+      p.armL.rotation.x = -0.5;
+    } else if (mode === 'clap') {
+      p.armR.rotation.x = -1.1 + Math.sin(t * 7 + phase) * 0.3;
+      p.armL.rotation.x = -1.1 - Math.sin(t * 7 + phase) * 0.3;
+      p.armR.rotation.z = -0.35; p.armL.rotation.z = 0.35;
+    } else if (mode === 'hold') {
+      p.armR.rotation.x = -0.95; p.armL.rotation.x = -0.95;
+      p.armR.rotation.z = -0.25; p.armL.rotation.z = 0.25;
+    } else if (mode === 'water') {
+      p.armR.rotation.x = -0.85 + Math.sin(t * 1.6 + phase) * 0.18;
+      p.armL.rotation.x = Math.sin(t * 2.2 + phase) * 0.1;
+      p.g.rotation.y = Math.sin(t * 0.8 + phase) * 0.3;
+    } else {
+      p.armL.rotation.x = Math.sin(t * 2.2 + phase) * 0.14;
+      p.armR.rotation.x = -Math.sin(t * 2.2 + phase) * 0.14;
+    }
+  }
+  function crate(x, z, produceColor){
+    var g = new THREE.Group(); g.position.set(x, 0, z);
+    g.add(box(1.15, 0.62, 1.15, 0xb07a45, 0, 0.31, 0));
+    g.add(box(1.25, 0.14, 1.25, 0x8a5a2b, 0, 0.66, 0));
+    [[-0.3, -0.28], [0.3, -0.25], [0, 0.3], [-0.32, 0.32], [0.34, 0.3]].forEach(function(p){
+      g.add(sph(0.24, produceColor, p[0], 0.82, p[1]));
+    });
+    return g;
+  }
+  function coinStack(x, z, n){
+    var g = new THREE.Group(); g.position.set(x, 0, z);
+    for (var i = 0; i < n; i++) g.add(cyl(0.34, 0.34, 0.11, 0xffd93d, 0, 0.06 + i * 0.12, 0, 14));
+    return g;
+  }
+  var NPC_BUILDERS = {
+    kebun: function(o){
+      o.scene.add(makeFence(19, -4.4));
+      o.scene.add(makeTree(-8.4, -3.4, 1.05));
+      // barisan tanaman
+      for (var r = 0; r < 2; r++) {
+        o.scene.add(box(7.5, 0.22, 1.1, 0x8a5a2b, 3.4, 0.11, 0.4 + r * 1.9));
+        for (var i = 0; i < 6; i++) {
+          var crop = cone(0.34, 0.85, r ? 0x47b35e : 0x94d82d, 0.4 + i * 1.2, 0.62, 0.4 + r * 1.9, 7);
+          o.scene.add(crop);
+          if (r === 0 && i % 2 === 0) o.scene.add(sph(0.14, 0xe03131, 0.4 + i * 1.2, 0.72, 0.75));
+        }
+      }
+      // orang-orangan sawah
+      var scare = new THREE.Group(); scare.position.set(-5.6, 0, -1.6);
+      scare.add(cyl(0.09, 0.09, 2.7, 0x8a5a2b, 0, 1.35, 0, 8));
+      scare.add(box(1.9, 0.14, 0.14, 0x8a5a2b, 0, 2.05, 0));
+      scare.add(box(0.85, 1.0, 0.4, 0x4dabf7, 0, 1.75, 0));
+      scare.add(sph(0.4, 0xf2d492, 0, 2.62, 0));
+      scare.add(cyl(0.62, 0.66, 0.09, 0xe8c96a, 0, 2.92, 0, 14));
+      scare.add(cyl(0.38, 0.43, 0.34, 0xe8c96a, 0, 3.1, 0, 14));
+      o.scene.add(scare);
+      var farmer = makeFarmer();
+      farmer.g.position.set(-2.2, 0, 2.4); farmer.g.scale.setScalar(0.92);
+      var can = new THREE.Group(); can.position.set(0, -0.95, 0.25);
+      can.add(cyl(0.34, 0.4, 0.55, 0x4dabf7, 0, 0, 0, 12));
+      var spout = cyl(0.06, 0.1, 0.75, 0x339af0, 0.42, 0.12, 0, 8); spout.rotation.z = -1.0; can.add(spout);
+      farmer.armR.add(can);
+      o.scene.add(farmer.g);
+      // kupu-kupu
+      var bf = new THREE.Group();
+      var wingL = box(0.42, 0.04, 0.3, 0xff8fab, -0.22, 0, 0); bf.add(wingL);
+      var wingR = box(0.42, 0.04, 0.3, 0xff8fab, 0.22, 0, 0); bf.add(wingR);
+      o.scene.add(bf);
+      return function(t){
+        personIdle(farmer, t, 0, 'water');
+        scare.rotation.z = Math.sin(t * 1.3) * 0.045;
+        bf.position.set(Math.sin(t * 0.55) * 4.6, 2.3 + Math.sin(t * 2.1) * 0.45, 1.6 + Math.cos(t * 0.55) * 1.6);
+        wingL.rotation.z = Math.sin(t * 16) * 0.85;
+        wingR.rotation.z = -Math.sin(t * 16) * 0.85;
+      };
+    },
+    produksi: function(o){
+      o.scene.add(makeFence(19, -4.6));
+      // pabrik mini
+      var fac = new THREE.Group(); fac.position.set(4.6, 0, -2.2);
+      fac.add(box(4.6, 2.9, 3.2, 0xf1e3c8, 0, 1.45, 0));
+      var roof = cone(3.4, 1.5, 0xd94f3d, 0, 3.65, 0, 4); roof.rotation.y = Math.PI / 4; roof.scale.z = 0.72; fac.add(roof);
+      fac.add(box(1.1, 1.7, 0.16, 0x8a5a2b, -1.1, 0.85, 1.62));
+      fac.add(box(1.0, 1.0, 0.14, 0xaee3ff, 1.15, 1.9, 1.62));
+      fac.add(cyl(0.42, 0.5, 2.5, 0xb08968, 1.75, 3.6, -0.7, 12));
+      o.scene.add(fac);
+      var smokes = [];
+      for (var i = 0; i < 4; i++) {
+        var sm = sph(0.34, 0xffffff, 6.35, 5 + i * 0.55, -2.9);
+        sm.castShadow = false; o.scene.add(sm); smokes.push(sm);
+      }
+      // roda gigi berputar
+      var gear = new THREE.Group(); gear.position.set(-5.4, 1.7, -1.4);
+      gear.add(cyl(0.95, 0.95, 0.34, 0xffb020, 0, 0, 0, 18)).children;
+      gear.children[0].rotation.x = Math.PI / 2;
+      for (var k = 0; k < 8; k++) {
+        var tooth = box(0.34, 0.5, 0.34, 0xffb020, Math.cos(k * Math.PI / 4) * 1.12, Math.sin(k * Math.PI / 4) * 1.12, 0);
+        tooth.rotation.z = k * Math.PI / 4; gear.add(tooth);
+      }
+      gear.add(cyl(0.34, 0.34, 0.5, 0x8a5a2b, 0, 0, 0, 12)).children;
+      gear.children[gear.children.length - 1].rotation.x = Math.PI / 2;
+      o.scene.add(gear);
+      o.scene.add(crate(-2.6, 1.9, 0xe03131));
+      o.scene.add(crate(-1.2, 2.3, 0xff922b));
+      var worker = makePerson({shirt: 0x4dabf7, pants: 0x495057, hat: 'cap', hatColor: 0x1971c2, apron: 0x868e96});
+      worker.g.position.set(0.4, 0, 2.2); worker.g.scale.setScalar(0.92);
+      var wrench = box(0.14, 0.85, 0.14, 0x9aa5b1, 0, -1.15, 0.15); worker.armR.add(wrench);
+      o.scene.add(worker.g);
+      return function(t, dt){
+        personIdle(worker, t, 1, 'hammer');
+        gear.rotation.z = t * 0.8;
+        smokes.forEach(function(sm, i){
+          var ph = ((t * 0.35 + i * 0.25) % 1);
+          sm.position.y = 5.0 + ph * 2.1;
+          sm.position.x = 6.35 + ph * 0.9;
+          var sc = 0.7 + ph * 1.15; sm.scale.set(sc, sc * 0.8, sc);
+        });
+      };
+    },
+    pasar: function(o){
+      o.scene.add(makeTree(8.6, -3.6, 1.0));
+      // lapak pasar
+      var stall = new THREE.Group(); stall.position.set(2.6, 0, -0.8);
+      stall.add(box(5.4, 1.15, 1.7, 0xb07a45, 0, 0.58, 0.7));
+      stall.add(box(5.6, 0.16, 1.9, 0x8a5a2b, 0, 1.22, 0.7));
+      [[-2.55, 1.45], [2.55, 1.45], [-2.55, -0.9], [2.55, -0.9]].forEach(function(p){
+        stall.add(cyl(0.09, 0.09, 3.3, 0x8a5a2b, p[0], 1.65, p[1], 8));
+      });
+      for (var i = 0; i < 6; i++) {
+        var stripe = box(0.98, 0.1, 3.1, i % 2 ? 0xffffff : 0xe03131, -2.45 + i * 0.98, 3.42, 0.28);
+        stripe.rotation.x = 0.22; stall.add(stripe);
+      }
+      o.scene.add(stall);
+      o.scene.add(crate(0.6, 1.6, 0xe03131));
+      o.scene.add(crate(2.2, 1.9, 0x94d82d));
+      o.scene.add(crate(3.9, 1.6, 0xff922b));
+      o.scene.add(coinStack(5.6, 1.8, 5));
+      var merchant = makePerson({shirt: 0x9775fa, pants: 0x5f3dc4, hat: 'bandana', hatColor: 0xe03131, apron: 0xfff3bf});
+      merchant.g.position.set(2.6, 0, -1.9); merchant.g.scale.setScalar(0.92);
+      o.scene.add(merchant.g);
+      var buyer = makePerson({shirt: 0x20c997, pants: 0x0b7285, hat: 'cap', hatColor: 0xffb020, skin: 0xc68863});
+      buyer.g.position.set(-3.4, 0, 2.0); buyer.g.rotation.y = 0.7; buyer.g.scale.setScalar(0.88);
+      o.scene.add(buyer.g);
+      return function(t){
+        personIdle(merchant, t, 0, 'wave');
+        personIdle(buyer, t, 2.2, 'sway');
+        buyer.g.position.x = -3.4 + Math.sin(t * 0.45) * 0.55;
+      };
+    },
+    guild: function(o){
+      o.scene.add(makeFence(19, -4.6));
+      o.scene.add(makeTree(-8.6, -3.4, 1.1));
+      // tiang bendera guild
+      var pole = new THREE.Group(); pole.position.set(4.9, 0, -2.0);
+      pole.add(cyl(0.09, 0.11, 5.2, 0x8a5a2b, 0, 2.6, 0, 8));
+      var flag = box(1.9, 1.15, 0.06, 0x9775fa, 1.0, 4.45, 0); pole.add(flag);
+      pole.add(sph(0.3, 0xffd93d, 1.0, 4.45, 0.06));
+      pole.add(sph(0.16, 0xffd93d, 0, 5.32, 0));
+      o.scene.add(pole);
+      // api unggun
+      var fire = new THREE.Group(); fire.position.set(0.2, 0, 1.4);
+      for (var i = 0; i < 5; i++) {
+        var log = cyl(0.11, 0.11, 1.15, 0x8a5a2b, Math.cos(i * 1.26) * 0.34, 0.14, Math.sin(i * 1.26) * 0.34, 7);
+        log.rotation.z = Math.PI / 2.4; log.rotation.y = i * 1.26; fire.add(log);
+      }
+      var flame = cone(0.46, 1.25, 0xff922b, 0, 0.78, 0, 9);
+      flame.material = mat(0xff922b, {e: 0xff7b00}); fire.add(flame);
+      var flame2 = cone(0.28, 0.85, 0xffd93d, 0, 0.72, 0, 9);
+      flame2.material = mat(0xffd93d, {e: 0xffc93d}); fire.add(flame2);
+      o.scene.add(fire);
+      var a = makePerson({shirt: 0x9775fa, pants: 0x495057, hat: 'cap', hatColor: 0x5f3dc4});
+      a.g.position.set(-2.3, 0, 1.5); a.g.rotation.y = 0.85; a.g.scale.setScalar(0.92);
+      o.scene.add(a.g);
+      var b = makeFarmer();
+      b.g.position.set(2.7, 0, 1.5); b.g.rotation.y = -0.85; b.g.scale.setScalar(0.92);
+      o.scene.add(b.g);
+      return function(t){
+        personIdle(a, t, 0, 'clap');
+        personIdle(b, t, 1.6, 'wave');
+        flag.rotation.y = Math.sin(t * 2.6) * 0.28;
+        flame.scale.set(1 + Math.sin(t * 9) * 0.14, 1 + Math.sin(t * 11) * 0.2, 1);
+        flame2.scale.set(1 + Math.cos(t * 10) * 0.16, 1 + Math.cos(t * 12) * 0.22, 1);
+      };
+    },
+    misi: function(o){
+      o.scene.add(makeFence(19, -4.6));
+      o.scene.add(makeTree(8.6, -3.6, 1.05));
+      // papan target
+      var target = new THREE.Group(); target.position.set(5.2, 0, -1.8);
+      target.add(cyl(0.09, 0.09, 2.2, 0x8a5a2b, 0, 1.1, 0, 8));
+      [[1.05, 0xffffff], [0.78, 0xe03131], [0.5, 0xffffff], [0.24, 0xe03131]].forEach(function(r, i){
+        var ring = cyl(r[0], r[0], 0.14, r[1], 0, 2.6, i * 0.045, 22);
+        ring.rotation.x = Math.PI / 2; target.add(ring);
+      });
+      o.scene.add(target);
+      // peti hadiah
+      var chest = new THREE.Group(); chest.position.set(-4.6, 0, 1.7);
+      chest.add(box(1.7, 0.95, 1.15, 0x8a5a2b, 0, 0.48, 0));
+      var lid = box(1.8, 0.42, 1.25, 0xa9744f, 0, 1.12, 0); chest.add(lid);
+      chest.add(box(0.34, 0.5, 0.14, 0xffd93d, 0, 0.95, 0.62));
+      o.scene.add(chest);
+      var giver = makePerson({shirt: 0x20c997, pants: 0x0b7285, hat: 'cap', hatColor: 0x087f5b});
+      giver.g.position.set(-0.6, 0, 2.1); giver.g.scale.setScalar(0.94);
+      var scroll = cyl(0.16, 0.16, 1.05, 0xfff8e1, 0, -0.95, 0.42, 10);
+      scroll.rotation.z = Math.PI / 2; giver.armR.add(scroll);
+      o.scene.add(giver.g);
+      var excl = new THREE.Group(); excl.position.set(-0.6, 4.15, 2.1);
+      excl.add(box(0.3, 0.95, 0.3, 0xffd93d, 0, 0.32, 0));
+      excl.add(sph(0.19, 0xffd93d, 0, -0.42, 0));
+      o.scene.add(excl);
+      return function(t){
+        personIdle(giver, t, 0, 'hold');
+        excl.position.y = 4.15 + Math.abs(Math.sin(t * 2.8)) * 0.34;
+        excl.rotation.y = Math.sin(t * 2.2) * 0.4;
+        lid.rotation.x = -0.14 + Math.sin(t * 1.8) * 0.1;
+      };
+    },
+    dompet: function(o){
+      o.scene.add(makeFence(19, -4.6));
+      // brankas
+      var safe = new THREE.Group(); safe.position.set(4.7, 0, -1.5);
+      safe.add(box(2.5, 2.9, 2.0, 0x5c6770, 0, 1.45, 0));
+      safe.add(box(2.1, 2.5, 0.18, 0x868e96, 0, 1.45, 1.02));
+      var dial = cyl(0.42, 0.42, 0.2, 0xffd93d, 0, 1.75, 1.16, 16); dial.rotation.x = Math.PI / 2; safe.add(dial);
+      safe.add(box(0.16, 0.9, 0.16, 0x343a40, 0.72, 1.35, 1.14));
+      o.scene.add(safe);
+      o.scene.add(coinStack(-4.9, 1.7, 7));
+      o.scene.add(coinStack(-3.8, 2.2, 4));
+      o.scene.add(coinStack(1.9, 2.4, 6));
+      var gem = mesh(new THREE.OctahedronGeometry(0.55, 0), mat(0x4dd8ff, {e: 0x22b8cf}), -1.6, 1.5, 0.6);
+      gem.scale.y = 1.6; o.scene.add(gem);
+      var banker = makePerson({shirt: 0xf8f9fa, pants: 0x343a40, hat: 'none', hair: 0x222222, apron: 0x495057, skin: 0xc68863});
+      banker.g.position.set(0.6, 0, 2.2); banker.g.scale.setScalar(0.94);
+      o.scene.add(banker.g);
+      return function(t){
+        personIdle(banker, t, 0, 'wave');
+        gem.rotation.y = t * 1.6;
+        gem.position.y = 1.5 + Math.sin(t * 2.2) * 0.22;
+        dial.rotation.z = Math.sin(t * 0.9) * 0.7;
+      };
+    },
+    peringkat: function(o){
+      o.scene.add(makeFence(19, -4.6));
+      o.scene.add(makeTree(-8.6, -3.4, 1.05));
+      o.scene.add(makeTree(8.8, -3.6, 0.95));
+      // podium
+      var podium = new THREE.Group(); podium.position.set(0.4, 0, 0.6);
+      podium.add(box(1.9, 1.5, 1.9, 0xffd93d, 0, 0.75, 0));
+      podium.add(box(1.7, 1.0, 1.7, 0xced4da, -2.0, 0.5, 0));
+      podium.add(box(1.7, 0.65, 1.7, 0xe6a57e, 2.0, 0.33, 0));
+      o.scene.add(podium);
+      var champ = makeFarmer();
+      champ.g.position.set(0.4, 1.5, 0.6); champ.g.scale.setScalar(0.92);
+      // trofi di tangan kiri terangkat
+      var trophy = new THREE.Group(); trophy.position.set(0, -0.95, 0.15);
+      trophy.add(cyl(0.42, 0.26, 0.62, 0xffd93d, 0, 0.45, 0, 14));
+      trophy.add(cyl(0.11, 0.11, 0.4, 0xffb020, 0, 0.0, 0, 10));
+      trophy.add(box(0.55, 0.14, 0.55, 0x8a5a2b, 0, -0.24, 0));
+      champ.armL.add(trophy);
+      champ.armL.rotation.z = 2.65;
+      o.scene.add(champ.g);
+      var fan = makePerson({shirt: 0xff8fab, pants: 0xa61e4d, hat: 'bandana', hatColor: 0xffd93d, skin: 0xc68863});
+      fan.g.position.set(-4.3, 0, 2.3); fan.g.rotation.y = 0.6; fan.g.scale.setScalar(0.88);
+      o.scene.add(fan.g);
+      var confetti = [];
+      var colors = [0xe03131, 0xffd93d, 0x4dabf7, 0x69db7c, 0xff8fab];
+      for (var i = 0; i < 26; i++) {
+        var c = box(0.17, 0.26, 0.03, colors[i % 5], -6 + (i * 0.53) % 12, 3 + (i % 7) * 0.55, 1.8 + (i % 3) * 0.7);
+        c.castShadow = false; o.scene.add(c); confetti.push(c);
+      }
+      return function(t, dt){
+        champ.g.position.y = 1.5 + Math.abs(Math.sin(t * 3.1)) * 0.16;
+        champ.armR.rotation.z = 2.5 + Math.sin(t * 3.6) * 0.3;
+        champ.head.rotation.y = Math.sin(t * 0.9) * 0.2;
+        personIdle(fan, t, 1.2, 'clap');
+        confetti.forEach(function(c, i){
+          c.position.y -= dt * (0.55 + (i % 4) * 0.14);
+          c.rotation.x = t * (2 + i % 3); c.rotation.z = t * 1.7 + i;
+          if (c.position.y < 0.15) c.position.y = 5.6;
+        });
+      };
+    },
+    referral: function(o){
+      o.scene.add(makeFence(19, -4.6));
+      o.scene.add(makeTree(-8.6, -3.4, 1.1));
+      // kotak hadiah besar
+      var gift = new THREE.Group(); gift.position.set(4.4, 0, 0.9);
+      gift.add(box(1.9, 1.5, 1.9, 0x9775fa, 0, 0.75, 0));
+      gift.add(box(2.1, 0.42, 2.1, 0x845ef7, 0, 1.68, 0));
+      gift.add(box(0.42, 1.95, 2.14, 0xffd93d, 0, 0.95, 0));
+      gift.add(box(2.14, 1.95, 0.42, 0xffd93d, 0, 0.95, 0));
+      var bowL = sph(0.34, 0xffd93d, -0.36, 2.12, 0); bowL.scale.set(1.25, 0.6, 0.8); gift.add(bowL);
+      var bowR = sph(0.34, 0xffd93d, 0.36, 2.12, 0); bowR.scale.set(1.25, 0.6, 0.8); gift.add(bowR);
+      o.scene.add(gift);
+      var host = makeFarmer();
+      host.g.position.set(-1.9, 0, 2.1); host.g.scale.setScalar(0.94);
+      o.scene.add(host.g);
+      var friend = makePerson({shirt: 0xffb020, pants: 0xe8590c, hat: 'cap', hatColor: 0x20c997, skin: 0x8d5a3b});
+      friend.g.position.set(1.3, 0, 2.3); friend.g.rotation.y = -0.35; friend.g.scale.setScalar(0.86);
+      o.scene.add(friend.g);
+      var hearts = [];
+      for (var i = 0; i < 4; i++) {
+        var h = sph(0.2, 0xff6b9d, -0.4 + i * 0.55, 3.6, 2.2, {e: 0xff4785});
+        h.scale.set(1, 0.92, 0.7); h.castShadow = false; o.scene.add(h); hearts.push(h);
+      }
+      return function(t){
+        personIdle(host, t, 0, 'wave');
+        friend.g.position.y = Math.abs(Math.sin(t * 3.6)) * 0.3;
+        friend.armL.rotation.z = 2.4 + Math.sin(t * 5) * 0.3;
+        friend.armR.rotation.z = -2.4 - Math.cos(t * 5) * 0.3;
+        friend.head.rotation.y = Math.sin(t * 1.1) * 0.2;
+        gift.rotation.y = Math.sin(t * 1.4) * 0.16;
+        gift.position.y = Math.abs(Math.sin(t * 2.4)) * 0.12;
+        hearts.forEach(function(h, i){
+          h.position.y = 3.6 + Math.sin(t * 2 + i * 1.4) * 0.3;
+          var s = 1 + Math.sin(t * 3.4 + i) * 0.18; h.scale.set(s, s * 0.92, s * 0.7);
+        });
+      };
+    }
+  };
+  function buildNpc(tab){
+    if (npcScenes[tab] || !NPC_BUILDERS[tab]) return;
+    var container = $('npc3d-' + tab);
+    if (!container) return;
+    try {
+      var o = makeScene(container, 5.7, 12.6);
+      o.update = NPC_BUILDERS[tab](o);
+      npcScenes[tab] = o;
+    } catch(e) { console.error('Char3D NPC ' + tab + ' gagal:', e); }
+  }
+  function showTab(tab){
+    if (!NPC_BUILDERS[tab]) return;
+    if (state === 'idle') { init(); return; }
+    if (state === 'ready') buildNpc(tab);
+  }
+
   /* ---------- init & loop ---------- */
   function fallback(){
-    [['jelajah-3d', '🧑‍🌾🎣⛏️'], ['pen-3d', '🐔🐐🐄🐑']].forEach(function(pair){
+    [['jelajah-3d', '🧑‍🌾🎣⛏️'], ['pen-3d', '🐔🐐🐄🐑'],
+     ['npc3d-kebun', '🧑‍🌾🌱'], ['npc3d-produksi', '👷🏭'], ['npc3d-pasar', '🧑‍🌾🏪'],
+     ['npc3d-guild', '🤝🏕️'], ['npc3d-misi', '🧑‍🌾🎯'], ['npc3d-dompet', '🧑‍💼👛'],
+     ['npc3d-peringkat', '🏆🎉'], ['npc3d-referral', '🎁👋']].forEach(function(pair){
       var el = $(pair[0]);
       if (el && !el.children.length) el.innerHTML = '<div class="scene3d-fallback">' + pair[1] + '</div>';
     });
@@ -4045,6 +4422,7 @@ var Char3D = (function(){
       try {
         jel = buildJelajah();
         pen = buildPen();
+        buildNpc('kebun');
       } catch(e) {
         console.error('Char3D build gagal:', e);
         state = 'failed'; fallback(); return;
@@ -4067,6 +4445,14 @@ var Char3D = (function(){
         });
         if (jel && visible(jel)) { updateJelajah(jel, t, dt); jel.renderer.render(jel.scene, jel.camera); }
         if (pen && visible(pen)) { updatePen(pen, t); pen.renderer.render(pen.scene, pen.camera); }
+        Object.keys(npcScenes).forEach(function(tab){
+          var o = npcScenes[tab];
+          if (!visible(o)) return;
+          fit(o);
+          o.clouds.forEach(function(c, i){ c.position.x += dt * (0.14 + i * 0.05); if (c.position.x > 12) c.position.x = -12; });
+          if (o.update) o.update(t, dt);
+          o.renderer.render(o.scene, o.camera);
+        });
       })(last);
     });
   }
@@ -4086,7 +4472,7 @@ var Char3D = (function(){
     if (state === 'ready' && pen) syncPenAnimals(pen, pendingAnimals);
   }
   setTimeout(init, 700);
-  return {gather: gather, syncAnimals: syncAnimals};
+  return {gather: gather, syncAnimals: syncAnimals, showTab: showTab};
 })();
 
 if (tg && tg.initData === '') {
